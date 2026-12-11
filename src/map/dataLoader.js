@@ -38,7 +38,8 @@ export async function loadProjectDataset() {
       const categoryInfo = categoriesById.get(proj.category) || {
         id: proj.category || 'other',
         name: 'Công trình APEC 2027',
-        color: '#127985',
+        color: '#E1674C',
+        inkColor: '#ffffff',
       };
       const feature = featuresById.get(proj.id) || null;
       const pin = Array.isArray(proj.pin)

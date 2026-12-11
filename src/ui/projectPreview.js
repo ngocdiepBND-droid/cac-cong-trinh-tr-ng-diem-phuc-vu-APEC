@@ -88,11 +88,12 @@ export function createProjectPreview({
     }
     currentProject = project;
 
-    const color = project.categoryInfo?.color || '#127985';
+    const color = project.categoryInfo?.color || '#E1674C';
+    const inkColor = project.categoryInfo?.inkColor || '#ffffff';
     const catName = project.categoryInfo?.name || 'Công trình APEC 2027';
 
     kickerEl.innerHTML = `
-      <span class="pq-detail-num" style="background:${escapeHtml(color)}">${project.number}</span>
+      <span class="pq-detail-num" style="background:${escapeHtml(color)};color:${escapeHtml(inkColor)}">${project.number}</span>
       <span>${escapeHtml(catName)} · ${project.number}/${totalCount}</span>
     `;
 

@@ -7,33 +7,45 @@ export const BP_W = 960;
 export const BP_H = 540;
 
 export const BP_COLORS = {
-  bg: '#f6fbfc',
-  sea: '#d8eff2',
-  seaDeep: '#bce3e9',
-  seaLine: '#9cd1d9',
-  land: '#fcfefe',
-  turf: '#e9f4ee',
-  turfStroke: '#c3dfd1',
-  grid: 'rgba(14, 124, 134, 0.075)',
-  ink: '#03181d',
-  ink2: '#24393e',
-  muted: '#577077',
-  teal: '#0e7c86',
-  tealBright: '#2fa7b3',
-  tealSoft: 'rgba(14, 124, 134, 0.12)',
-  asphalt: '#1b3138',
-  asphaltLight: '#334d57',
-  road: '#e4edf0',
-  roadBorder: '#b8ccd2',
-  amber: '#d98218',
-  amberLight: '#f4b95a',
-  amberSoft: 'rgba(217, 130, 24, 0.13)',
-  coral: '#c2412d',
-  coralSoft: 'rgba(194, 65, 45, 0.12)',
-  blue: '#25589c',
-  blueSoft: 'rgba(37, 88, 156, 0.12)',
-  green: '#1e7a56',
-  greenSoft: 'rgba(30, 122, 86, 0.12)',
+  bg: '#ffffff',
+  sea: '#e4f4fa',
+  seaDeep: '#bce4f3',
+  seaLine: '#24A4D3',
+  land: '#ffffff',
+  turf: '#f1f8e4',
+  turfStroke: '#98C44C',
+  grid: 'rgba(17, 17, 17, 0.05)',
+  ink: '#111111',
+  ink2: '#2e2e2e',
+  muted: '#666666',
+  turq: '#42AE85',
+  turqSoft: 'rgba(66, 174, 133, 0.14)',
+  lime: '#98C44C',
+  limeSoft: 'rgba(152, 196, 76, 0.16)',
+  yellow: '#FFCC00',
+  yellowSoft: 'rgba(255, 204, 0, 0.20)',
+  orange: '#E1674C',
+  orangeSoft: 'rgba(225, 103, 76, 0.14)',
+  purple: '#AB69CE',
+  purpleSoft: 'rgba(171, 105, 206, 0.14)',
+  sky: '#24A4D3',
+  skySoft: 'rgba(36, 164, 211, 0.14)',
+  teal: '#42AE85',
+  tealBright: '#24A4D3',
+  tealSoft: 'rgba(66, 174, 133, 0.14)',
+  asphalt: '#161616',
+  asphaltLight: '#333333',
+  road: '#f2f2f0',
+  roadBorder: '#d2d2ce',
+  amber: '#E1674C',
+  amberLight: '#FFCC00',
+  amberSoft: 'rgba(255, 204, 0, 0.18)',
+  coral: '#E1674C',
+  coralSoft: 'rgba(225, 103, 76, 0.14)',
+  blue: '#24A4D3',
+  blueSoft: 'rgba(36, 164, 211, 0.14)',
+  green: '#42AE85',
+  greenSoft: 'rgba(66, 174, 133, 0.14)',
   white: '#ffffff',
 };
 
@@ -162,9 +174,9 @@ export function drawZoneHighlight(ctx, zone) {
   const [rx, ry, rw, rh] = zone.rect;
   ctx.save();
   drawRoundedRect(ctx, rx, ry, rw, rh, 12);
-  ctx.fillStyle = 'rgba(14, 124, 134, 0.06)';
+  ctx.fillStyle = 'rgba(255, 204, 0, 0.10)';
   ctx.fill();
-  ctx.strokeStyle = zone.color || BP_COLORS.teal;
+  ctx.strokeStyle = zone.color || BP_COLORS.orange;
   ctx.lineWidth = 2.2;
   ctx.setLineDash([6, 4]);
   ctx.stroke();
@@ -175,7 +187,7 @@ export function drawZoneHighlight(ctx, zone) {
 /**
  * Draw a clean editorial card with thin top accent bar.
  */
-export function drawEditorialCard(ctx, x, y, w, h, { accent = BP_COLORS.teal, fill = '#ffffff', border = 'rgba(3, 24, 29, 0.13)', radius = 10 } = {}) {
+export function drawEditorialCard(ctx, x, y, w, h, { accent = BP_COLORS.orange, fill = '#ffffff', border = 'rgba(17, 17, 17, 0.13)', radius = 10 } = {}) {
   drawRoundedRect(ctx, x, y, w, h, radius);
   ctx.fillStyle = fill;
   ctx.fill();

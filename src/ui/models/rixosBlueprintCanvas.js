@@ -39,7 +39,7 @@ const RIXOS_SPATIAL_ZONES = [
     id: 'hotel-wings',
     label: 'Cụm khách sạn (~1.700 phòng)',
     badge: 'Rixos · Accor',
-    color: '#0e7c86',
+    color: '#42AE85',
     rect: [120, 212, 304, 186],
     desc: 'Quần thể khách sạn nghỉ dưỡng quy mô gần 1.700 phòng ôm theo sườn đồi và quảng trường bể bơi trung tâm, do Tập đoàn Sun Group phát triển và Rixos Hotels (Accor) vận hành.',
   },
@@ -47,7 +47,7 @@ const RIXOS_SPATIAL_ZONES = [
     id: 'ocean-suites',
     label: '207 phòng suite hướng biển',
     badge: 'Vòng cung mặt vịnh',
-    color: '#d98218',
+    color: '#FFCC00',
     rect: [426, 202, 232, 224],
     desc: '207 phòng suite hướng biển bố trí giật cấp dọc vòng cung bờ vịnh cát trắng phía Đông – Nam đảo Hòn Thơm, mở tầm nhìn toàn cảnh ra vùng biển Nam Phú Quốc.',
   },
@@ -55,7 +55,7 @@ const RIXOS_SPATIAL_ZONES = [
     id: 'all-inclusive-bay',
     label: 'Vịnh biển & Giải trí – Trình diễn',
     badge: 'All-Inclusive trọn gói',
-    color: '#1e7a56',
+    color: '#42AE85',
     rect: [198, 404, 410, 108],
     desc: 'Không gian vịnh biển, bến du thuyền, quảng trường giải trí và trình diễn ven bờ nằm trong mô hình nghỉ dưỡng trọn gói (all-inclusive) đầu tiên của Rixos tại Việt Nam và châu Á.',
   },
@@ -63,7 +63,7 @@ const RIXOS_SPATIAL_ZONES = [
     id: 'sea-corridor',
     label: 'Kết nối Nam đảo & APEC 2027',
     badge: 'Vượt biển · Nam Phú Quốc',
-    color: '#25589c',
+    color: '#24A4D3',
     rect: [558, 56, 362, 166],
     desc: 'Hành lang kết nối vượt biển (cáp treo và luồng tàu cao tốc) liên thông trực tiếp đảo Hòn Thơm với trung tâm Nam đảo Phú Quốc và cụm sự kiện APEC 2027.',
   },
@@ -71,7 +71,7 @@ const RIXOS_SPATIAL_ZONES = [
     id: 'topography',
     label: 'Địa hình đồi vịnh Hòn Thơm',
     badge: 'Biệt lập trên đảo',
-    color: '#c2412d',
+    color: '#E1674C',
     rect: [42, 146, 212, 174],
     desc: 'Tọa lạc biệt lập trên đảo Hòn Thơm với địa hình đồi cây xanh tự nhiên hướng vịnh biển trong xanh, đáp ứng chuẩn riêng tư cho khách quốc tế cao cấp và khách MICE.',
   },
@@ -82,7 +82,7 @@ const RIXOS_OPS_ZONES = [
     id: 'governance',
     label: 'Sun Group & Rixos Hotels (Accor)',
     badge: 'Đầu tiên VN & châu Á',
-    color: '#0e7c86',
+    color: '#42AE85',
     rect: [42, 58, 876, 86],
     desc: 'Mô hình hợp tác phát triển bởi Tập đoàn Sun Group và quản lý vận hành bởi thương hiệu Rixos Hotels (thuộc tập đoàn Accor) — dự án Rixos đầu tiên tại Việt Nam và châu Á.',
   },
@@ -90,7 +90,7 @@ const RIXOS_OPS_ZONES = [
     id: 'guest-journey',
     label: 'Hành trình trọn gói All-Inclusive',
     badge: 'Lưu trú · Ẩm thực · Trình diễn',
-    color: '#d98218',
+    color: '#FFCC00',
     rect: [42, 164, 876, 132],
     desc: 'Trải nghiệm đồng bộ khép kín trên đảo Hòn Thơm từ đón tiếp vượt biển, lưu trú gần 1.700 phòng (207 suite hướng biển) tới hệ sinh thái nghỉ dưỡng, giải trí và trình diễn Nam đảo.',
   },
@@ -98,7 +98,7 @@ const RIXOS_OPS_ZONES = [
     id: 'mice-corridor',
     label: 'Luồng khách quốc tế & MICE APEC 2027',
     badge: 'Kết nối hai chiều Nam đảo',
-    color: '#25589c',
+    color: '#24A4D3',
     rect: [42, 310, 876, 92],
     desc: 'Tuyến trung chuyển chuyên biệt nối không gian lưu trú cao cấp biệt lập tại Hòn Thơm với các hoạt động hội nghị, triển lãm và ngoại giao của APEC 2027 tại Nam Phú Quốc.',
   },
@@ -106,7 +106,7 @@ const RIXOS_OPS_ZONES = [
     id: 'room-mix',
     label: 'Cơ cấu ~1.700 phòng & 207 suite',
     badge: 'Bổ trợ lưu trú Nam đảo',
-    color: '#1e7a56',
+    color: '#42AE85',
     rect: [42, 416, 876, 96],
     desc: 'Bổ sung gần 1.700 phòng nghỉ dưỡng trọn gói (gồm 207 suite hướng biển) song hành cùng tổ hợp Bãi Đất Đỏ (~6.500 phòng), nâng tầm năng lực đón khách quốc tế dài hạn.',
   },
@@ -156,16 +156,16 @@ function drawTreeCluster(ctx, x, y, r, seed = 0) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = seed % 2 === 0 ? 'rgba(30, 122, 86, 0.16)' : 'rgba(54, 148, 108, 0.14)';
+  ctx.fillStyle = seed % 2 === 0 ? 'rgba(66, 174, 133, 0.16)' : 'rgba(152, 196, 76, 0.14)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(30, 122, 86, 0.36)';
+  ctx.strokeStyle = 'rgba(66, 174, 133, 0.36)';
   ctx.lineWidth = 1;
   ctx.stroke();
 
   // Inner botanical center dot (architectural landscape plan symbol)
   ctx.beginPath();
   ctx.arc(x, y, Math.max(1.5, r * 0.2), 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(30, 122, 86, 0.42)';
+  ctx.fillStyle = 'rgba(66, 174, 133, 0.42)';
   ctx.fill();
   ctx.restore();
 }
@@ -175,7 +175,7 @@ function drawTreeCluster(ctx, x, y, r, seed = 0) {
  */
 function drawSculptedHotelWing(ctx, cx, cy, outerR, innerR, startA, endA, { fillA, fillB, stroke, ribCount = 10 }) {
   ctx.save();
-  ctx.shadowColor = 'rgba(3, 24, 29, 0.16)';
+  ctx.shadowColor = 'rgba(17, 17, 17, 0.16)';
   ctx.shadowBlur = 11;
   ctx.shadowOffsetX = 2;
   ctx.shadowOffsetY = 5;
@@ -231,13 +231,13 @@ function drawOceanSuitePavilion(ctx, x, y, angle, scale = 1) {
   ctx.scale(scale, scale);
 
   // Soft cast shadow
-  ctx.fillStyle = 'rgba(3, 24, 29, 0.14)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.14)';
   drawRoundedRect(ctx, -13, -7, 28, 16, 3);
   ctx.fill();
 
   // Private turquoise infinity plunge pool deck facing the sea (positive Y)
   drawRoundedRect(ctx, -11, 5.5, 22, 5, 1.5);
-  ctx.fillStyle = '#53c2ce';
+  ctx.fillStyle = '#24A4D3';
   ctx.fill();
   ctx.strokeStyle = '#ffffff';
   ctx.lineWidth = 0.9;
@@ -246,9 +246,9 @@ function drawOceanSuitePavilion(ctx, x, y, angle, scale = 1) {
   // Terracotta-gold sculpted villa/suite roof
   drawRoundedRect(ctx, -14, -8.5, 28, 14, 3);
   const rg = ctx.createLinearGradient(-14, -8.5, 14, 5.5);
-  rg.addColorStop(0, '#c96f14');
-  rg.addColorStop(0.5, '#e69832');
-  rg.addColorStop(1, '#c96f14');
+  rg.addColorStop(0, '#E1674C');
+  rg.addColorStop(0.5, '#FFCC00');
+  rg.addColorStop(1, '#E1674C');
   ctx.fillStyle = rg;
   ctx.fill();
   ctx.strokeStyle = '#ffffff';
@@ -256,7 +256,7 @@ function drawOceanSuitePavilion(ctx, x, y, angle, scale = 1) {
   ctx.stroke();
 
   // Roof architectural skylight ridge
-  ctx.strokeStyle = 'rgba(255, 249, 232, 0.78)';
+  ctx.strokeStyle = 'rgba(255, 246, 209, 0.78)';
   ctx.lineWidth = 1.1;
   ctx.beginPath();
   ctx.moveTo(-10, -1.5);
@@ -290,7 +290,7 @@ function drawMarineShuttle(ctx, x, y, angle, t) {
   }
 
   // Soft water shadow
-  ctx.fillStyle = 'rgba(3, 24, 29, 0.16)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.16)';
   ctx.beginPath();
   ctx.moveTo(19, 2);
   ctx.quadraticCurveTo(6, 9, -15, 7);
@@ -312,7 +312,7 @@ function drawMarineShuttle(ctx, x, y, angle, t) {
   ctx.stroke();
 
   // Teak deck & tinted cabin glass
-  ctx.fillStyle = '#e5cba0';
+  ctx.fillStyle = '#ffea94';
   ctx.fillRect(-11, -3, 14, 6);
   ctx.fillStyle = BP_COLORS.ink;
   ctx.beginPath();
@@ -331,7 +331,7 @@ function drawMarineShuttle(ctx, x, y, angle, t) {
 function drawCableCarCabin(ctx, x, y, angle) {
   ctx.save();
   // Cast shadow offset onto sea below
-  ctx.fillStyle = 'rgba(3, 24, 29, 0.14)';
+  ctx.fillStyle = 'rgba(17, 17, 17, 0.14)';
   ctx.beginPath();
   ctx.ellipse(x + 8, y + 18, 8, 4.5, angle, 0, Math.PI * 2);
   ctx.fill();
@@ -346,7 +346,7 @@ function drawCableCarCabin(ctx, x, y, angle) {
   ctx.stroke();
 
   // Glass cabin skylight
-  ctx.fillStyle = 'rgba(255, 250, 238, 0.85)';
+  ctx.fillStyle = 'rgba(255, 248, 219, 0.85)';
   ctx.fillRect(-5, -2.5, 10, 5);
   ctx.restore();
 }
@@ -366,14 +366,14 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
 
   // Deep offshore sea gradient
   const seaGrad = ctx.createLinearGradient(28, 46, BP_W - 28, H_SPATIAL - 38);
-  seaGrad.addColorStop(0, '#c6e6ec');
-  seaGrad.addColorStop(0.55, '#d6eff4');
-  seaGrad.addColorStop(1, '#bce1ea');
+  seaGrad.addColorStop(0, '#c4e7f5');
+  seaGrad.addColorStop(0.55, '#daf0f9');
+  seaGrad.addColorStop(1, '#a8dcf0');
   ctx.fillStyle = seaGrad;
   ctx.fillRect(28, 46, BP_W - 56, H_SPATIAL - 84);
 
   // Subtle nautical coordinate lines over sea
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.08)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.08)';
   ctx.lineWidth = 1;
   for (let gx = 64; gx < BP_W - 28; gx += 48) {
     ctx.beginPath();
@@ -396,9 +396,9 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.bezierCurveTo(668, 502, 464, 526, 266, 514);
   ctx.bezierCurveTo(106, 504, 30, 424, 40, 310);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(227, 248, 251, 0.56)';
+  ctx.fillStyle = 'rgba(228, 244, 250, 0.56)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.22)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.22)';
   ctx.lineWidth = 1.2;
   ctx.setLineDash([6, 6]);
   ctx.stroke();
@@ -423,9 +423,9 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.bezierCurveTo(876, 178, 824, 156, 782, 120);
   ctx.bezierCurveTo(758, 98, 750, 72, 748, 46);
   ctx.closePath();
-  ctx.fillStyle = '#f6f8f5';
+  ctx.fillStyle = '#f8faf3';
   ctx.fill();
-  ctx.strokeStyle = '#7ba99a';
+  ctx.strokeStyle = '#98C44C';
   ctx.lineWidth = 1.8;
   ctx.stroke();
 
@@ -454,9 +454,9 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.bezierCurveTo(614, 472, 434, 496, 268, 476);
   ctx.bezierCurveTo(138, 460, 78, 392, 86, 302);
   ctx.closePath();
-  ctx.fillStyle = '#f3ead8';
+  ctx.fillStyle = '#fff6d1';
   ctx.fill();
-  ctx.strokeStyle = '#d8c5a1';
+  ctx.strokeStyle = '#ffe47a';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
@@ -468,31 +468,31 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.bezierCurveTo(592, 448, 426, 468, 272, 452);
   ctx.bezierCurveTo(148, 438, 92, 378, 98, 298);
   ctx.closePath();
-  ctx.fillStyle = '#fbfdfb';
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.strokeStyle = '#75a695';
+  ctx.strokeStyle = '#98C44C';
   ctx.lineWidth = 1.6;
   ctx.stroke();
 
   // Lush hillside topographic elevation plateaus (+15m, +30m, +45m) on West ridge
   ctx.beginPath();
   ctx.ellipse(244, 286, 134, 108, -0.22, 0, Math.PI * 2);
-  ctx.fillStyle = '#eaf5ef';
+  ctx.fillStyle = '#f1f8e4';
   ctx.fill();
-  ctx.strokeStyle = '#bdd9ca';
+  ctx.strokeStyle = '#cde6a0';
   ctx.lineWidth = 1.1;
   ctx.stroke();
 
   ctx.beginPath();
   ctx.ellipse(194, 260, 82, 64, -0.25, 0, Math.PI * 2);
-  ctx.fillStyle = '#dff0e7';
+  ctx.fillStyle = '#e8f5cf';
   ctx.fill();
-  ctx.strokeStyle = '#a7ccb9';
+  ctx.strokeStyle = '#b7d97a';
   ctx.lineWidth = 1;
   ctx.stroke();
 
   // Subtle topographic elevation markers
-  ctx.fillStyle = '#538270';
+  ctx.fillStyle = '#42AE85';
   ctx.font = '600 8.5px Manrope, sans-serif';
   ctx.fillText('+45m Đồi xanh Hòn Thơm', 124, 210);
   ctx.fillText('+15m', 284, 184);
@@ -507,7 +507,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   trees.forEach(([tx, ty, tr], idx) => drawTreeCluster(ctx, tx, ty, tr, idx));
 
   // --- 4. INTERNAL RESORT PROMENADE AVENUE (Buggy Loop) ---
-  ctx.strokeStyle = '#dde7ea';
+  ctx.strokeStyle = '#ebebea';
   ctx.lineWidth = 9;
   ctx.lineJoin = 'round';
   ctx.beginPath();
@@ -518,7 +518,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   bPts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.35)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.35)';
   ctx.lineWidth = 1.2;
   ctx.setLineDash([5, 5]);
   ctx.stroke();
@@ -529,8 +529,8 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.beginPath();
   ctx.ellipse(390, 314, 72, 42, -0.1, 0, Math.PI * 2);
   const poolGrad = ctx.createRadialGradient(382, 306, 8, 390, 314, 74);
-  poolGrad.addColorStop(0, '#72d5df');
-  poolGrad.addColorStop(1, '#269eac');
+  poolGrad.addColorStop(0, '#5ec0e2');
+  poolGrad.addColorStop(1, '#24A4D3');
   ctx.fillStyle = poolGrad;
   ctx.fill();
   ctx.strokeStyle = '#ffffff';
@@ -559,23 +559,23 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   // --- 6. SCULPTED HOTEL COMPLEX WINGS (~1.700 PHÒNG) ---
   // North-West grand curved terraced wing
   drawSculptedHotelWing(ctx, 376, 326, 152, 118, Math.PI * 1.02, Math.PI * 1.48, {
-    fillA: '#0b6670',
-    fillB: '#1a95a1',
+    fillA: '#1c87b0',
+    fillB: '#24A4D3',
     stroke: '#ffffff',
     ribCount: 14,
   });
 
   // South-West terraced wing overlooking central pool & lagoon
   drawSculptedHotelWing(ctx, 376, 304, 146, 114, Math.PI * 0.56, Math.PI * 0.96, {
-    fillA: '#0e7c86',
-    fillB: '#28a4b0',
+    fillA: '#42AE85',
+    fillB: '#24A4D3',
     stroke: '#ffffff',
     ribCount: 12,
   });
 
   // Inner grand lobby & porte-cochère pavilion linking the wings
   ctx.save();
-  ctx.shadowColor = 'rgba(3, 24, 29, 0.16)';
+  ctx.shadowColor = 'rgba(17, 17, 17, 0.16)';
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 4;
   drawRoundedRect(ctx, 210, 286, 48, 44, 9);
@@ -597,7 +597,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   // Boardwalk terrace arc behind the oceanfront suites
   ctx.beginPath();
   ctx.ellipse(446, 308, 144, 108, -0.08, -0.92, 0.72);
-  ctx.strokeStyle = 'rgba(217, 130, 24, 0.45)';
+  ctx.strokeStyle = 'rgba(255, 204, 0, 0.45)';
   ctx.lineWidth = 3;
   ctx.stroke();
 
@@ -643,19 +643,19 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
 
   // Wooden Marina Pier jutting into the calm bay
   ctx.save();
-  ctx.strokeStyle = '#8b6e4e';
+  ctx.strokeStyle = '#2e2e2e';
   ctx.lineWidth = 7;
   ctx.lineCap = 'round';
   ctx.beginPath();
   ctx.moveTo(518, 436);
   ctx.lineTo(596, 456);
   ctx.stroke();
-  ctx.strokeStyle = '#f2e4ce';
+  ctx.strokeStyle = '#fff3c2';
   ctx.lineWidth = 4;
   ctx.stroke();
 
   // Floating finger jetties
-  ctx.strokeStyle = '#f2e4ce';
+  ctx.strokeStyle = '#fff3c2';
   ctx.lineWidth = 2.6;
   ctx.beginPath();
   ctx.moveTo(564, 448);
@@ -682,7 +682,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   ctx.textAlign = 'left';
 
   // Twin aerial cable lines with offshore support pylons
-  ctx.strokeStyle = 'rgba(3, 24, 29, 0.34)';
+  ctx.strokeStyle = 'rgba(17, 17, 17, 0.34)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(858, 89);
@@ -718,7 +718,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
 
   // --- 10. LIVE KINEMATIC MARINE SHUTTLE (YACHT) + INTERNAL RESORT BUGGY ---
   // Dotted navigation channel into marina
-  ctx.strokeStyle = 'rgba(37, 88, 156, 0.34)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.34)';
   ctx.lineWidth = 1.4;
   ctx.setLineDash([5, 6]);
   ctx.beginPath();
@@ -743,7 +743,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   drawRoundedRect(ctx, -9, -4.5, 18, 9, 3);
   ctx.fillStyle = BP_COLORS.ink;
   ctx.fill();
-  ctx.fillStyle = '#e7f8fa';
+  ctx.fillStyle = '#eaf6fb';
   ctx.fillRect(-5, -2.5, 10, 5);
   ctx.restore();
 
@@ -760,7 +760,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
   drawRoundedRect(ctx, 44, 62, 218, 66, 8);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.28)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.28)';
   ctx.lineWidth = 1.2;
   ctx.stroke();
   ctx.fillStyle = BP_COLORS.teal;
@@ -777,7 +777,7 @@ function drawRixosSpatial(ctx, t, { focusZone }) {
 
   // Crisp outer architectural frame border
   drawRoundedRect(ctx, 28, 46, BP_W - 56, H_SPATIAL - 84, 14);
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.34)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.34)';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
@@ -864,7 +864,7 @@ function drawRixosOperational(ctx, t, { focusZone }) {
   const stepXs = [44, 266, 488, 710];
   stepXs.forEach((sx, idx) => {
     const midX = sx + 102;
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.25)';
+    ctx.strokeStyle = 'rgba(36, 164, 211, 0.25)';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -909,7 +909,7 @@ function drawRixosOperational(ctx, t, { focusZone }) {
   ];
 
   // Continuous flow bar behind the 4 step cards
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.22)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.22)';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(140, 232);
@@ -922,8 +922,8 @@ function drawRixosOperational(ctx, t, { focusZone }) {
     const isActive = activeStep === i;
     drawEditorialCard(ctx, sx, 168, 206, 124, {
       accent: st.color,
-      fill: isActive ? '#fbfefe' : '#ffffff',
-      border: isActive ? st.color : 'rgba(3, 24, 29, 0.14)',
+      fill: isActive ? '#ffffff' : '#ffffff',
+      border: isActive ? st.color : 'rgba(17, 17, 17, 0.14)',
     });
 
     ctx.fillStyle = st.color;
@@ -947,7 +947,7 @@ function drawRixosOperational(ctx, t, { focusZone }) {
   });
 
   // --- STREAM 2: BI-DIRECTIONAL APEC 2027 & MICE LINKAGE ---
-  drawEditorialCard(ctx, 44, 312, 872, 88, { accent: BP_COLORS.blue, fill: '#f8fbfe' });
+  drawEditorialCard(ctx, 44, 312, 872, 88, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 9.5px "Inter Tight", sans-serif';
   ctx.fillText('LUỒNG CHUYÊN BIỆT · LIÊN KẾT LƯU TRÚ HẠNG SANG ĐẢO HÒN THƠM ↔ CỤM SỰ KIỆN APEC 2027', 62, 334);

@@ -40,7 +40,7 @@ export function createMapTooltip(container) {
     if (!project || !event) return;
     if (activeProjectId !== project.id) {
       activeProjectId = project.id;
-      const color = project.categoryInfo?.color || '#2fa7b3';
+      const color = project.categoryInfo?.color || '#E1674C';
       const catName = project.categoryInfo?.name || 'APEC 2027';
       const metric = project.keyMetric
         ? `${project.keyMetric.value} · ${project.keyMetric.label}`

@@ -112,7 +112,8 @@ export function createProjectDossier({
     stripEl.innerHTML = list
       .map((p) => {
         const isCurrent = p.id === activeProjectId;
-        const color = p.categoryInfo?.color || '#127985';
+        const color = p.categoryInfo?.color || '#E1674C';
+        const inkColor = p.categoryInfo?.inkColor || '#ffffff';
         const numStr = String(p.number).padStart(2, '0');
         return `
           <button
@@ -121,7 +122,7 @@ export function createProjectDossier({
             role="tab"
             aria-selected="${isCurrent}"
             data-proj-tab="${escapeHtml(p.id)}"
-            style="--cat-color: ${escapeHtml(color)}"
+            style="--cat-color: ${escapeHtml(color)}; --cat-ink: ${escapeHtml(inkColor)}"
             title="${p.number}. ${escapeHtml(p.name)}"
           >
             <span class="pq-proj-tab-num">${numStr}</span>
@@ -211,7 +212,8 @@ export function createProjectDossier({
     const prevProject = list[(currentIdx - 1 + list.length) % list.length];
     const nextProject = list[(currentIdx + 1) % list.length];
 
-    const color = project.categoryInfo?.color || '#127985';
+    const color = project.categoryInfo?.color || '#E1674C';
+    const inkColor = project.categoryInfo?.inkColor || '#ffffff';
     const catName = project.categoryInfo?.name || 'APEC 2027';
     const mode = projectModes.get(project.id) || 'spatial';
     const model = renderProjectModel(project.id, mode);
@@ -226,13 +228,13 @@ export function createProjectDossier({
         class="pq-spotlight"
         id="chapter-${escapeHtml(project.id)}"
         data-chapter-id="${escapeHtml(project.id)}"
-        style="--cat-color: ${escapeHtml(color)}"
+        style="--cat-color: ${escapeHtml(color)}; --cat-ink: ${escapeHtml(inkColor)}"
       >
         <!-- Header Row -->
         <header class="pq-spotlight-head">
           <div class="pq-ch-heading-wrap">
             <div class="pq-ch-meta">
-              <span class="pq-ch-index" style="color:${escapeHtml(color)}">${numStr} / ${String(projects.length).padStart(2, '0')}</span>
+              <span class="pq-ch-index">${numStr} / ${String(projects.length).padStart(2, '0')}</span>
               <span class="pq-ch-sep" aria-hidden="true">·</span>
               <span class="pq-ch-cat">${escapeHtml(catName)}</span>
               <span class="pq-ch-sep" aria-hidden="true">·</span>

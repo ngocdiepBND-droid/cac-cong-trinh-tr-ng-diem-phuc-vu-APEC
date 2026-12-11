@@ -103,7 +103,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   // Long-span steel truss roof over Column-Free Ballroom
   const roofTop = 84;
   const roofBot = 108;
-  ctx.fillStyle = '#e7f2f4';
+  ctx.fillStyle = '#e4f4fa';
   ctx.strokeStyle = BP_COLORS.coral;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
@@ -116,7 +116,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   ctx.stroke();
 
   // Steel truss triangulation struts
-  ctx.strokeStyle = 'rgba(194, 65, 45, 0.42)';
+  ctx.strokeStyle = 'rgba(225, 103, 76, 0.42)';
   ctx.lineWidth = 1.1;
   ctx.beginPath();
   for (let tx = bx + 42; tx < bx + bw - 56; tx += 36) {
@@ -140,7 +140,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
       title: 'BALLROOM KHÔNG CỘT ~11.050 M²',
       sub: 'Kết cấu mái giàn thép vượt nhịp lớn · Không cột giữa · Tổ chức phiên họp toàn thể & triển lãm',
       accent: BP_COLORS.coral,
-      fill: '#fff9f8',
+      fill: '#ffffff',
     },
     {
       y1: 198,
@@ -149,7 +149,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
       title: 'DINNER SHOW 2.000 CHỖ  |  ~30 PHÒNG HỌP & BALLROOM 3.000 M²',
       sub: 'Phân khu linh hoạt hội nghị song phương, họp bộ trưởng & không gian tiệc nghệ thuật',
       accent: BP_COLORS.amber,
-      fill: '#fffdf8',
+      fill: '#ffffff',
     },
     {
       y1: 268,
@@ -158,7 +158,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
       title: 'TRUNG TÂM BÁO CHÍ QUỐC TẾ (~3.000–4.000 PHÓNG VIÊN)',
       sub: 'Khu tác nghiệp báo chí, phòng họp báo & hệ thống truyền dẫn quốc tế trực tiếp',
       accent: BP_COLORS.blue,
-      fill: '#f8fbff',
+      fill: '#ffffff',
     },
     {
       y1: 334,
@@ -167,7 +167,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
       title: 'ĐẠI SẢNH ĐÓN ĐOÀN & PHÂN LUỒNG AN NINH',
       sub: 'Tiếp cận nghi lễ trực tiếp từ Đại lộ APEC · Phân tách luồng nguyên thủ – đại biểu – báo chí',
       accent: BP_COLORS.teal,
-      fill: '#f7fcfd',
+      fill: '#ffffff',
     },
   ];
 
@@ -178,12 +178,12 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   floors.forEach((fl) => {
     ctx.fillStyle = fl.fill;
     ctx.fillRect(bx + 12, fl.y1, bw - 24, fl.y2 - fl.y1);
-    ctx.strokeStyle = 'rgba(3,24,29,0.22)';
+    ctx.strokeStyle = 'rgba(17,17,17,0.22)';
     ctx.lineWidth = 1.2;
     ctx.strokeRect(bx + 12, fl.y1, bw - 24, fl.y2 - fl.y1);
 
     // Floor slab thick structural line
-    ctx.fillStyle = '#c4d8dd';
+    ctx.fillStyle = '#d2d2ce';
     ctx.fillRect(bx + 10, fl.y2 - 5, bw - 20, 5);
 
     // Floor label & description inside middle bay
@@ -205,7 +205,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   });
 
   // Ground datum line
-  ctx.strokeStyle = '#608c7d';
+  ctx.strokeStyle = '#98C44C';
   ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.moveTo(bx - 4, groundY);
@@ -213,9 +213,9 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   ctx.stroke();
 
   // Basement (-1)
-  ctx.fillStyle = '#e6eff2';
+  ctx.fillStyle = '#f2f2f0';
   ctx.fillRect(bx + 12, groundY, bw - 24, basementBot - groundY);
-  ctx.strokeStyle = 'rgba(3,24,29,0.28)';
+  ctx.strokeStyle = 'rgba(17,17,17,0.28)';
   ctx.lineWidth = 1.2;
   ctx.strokeRect(bx + 12, groundY, bw - 24, basementBot - groundY);
 
@@ -231,14 +231,14 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
 
   // Two animated vertical elevator shafts cycling floors smoothly
   [shaftL, shaftR].forEach((sx, idx) => {
-    ctx.fillStyle = 'rgba(14, 124, 134, 0.08)';
+    ctx.fillStyle = 'rgba(66, 174, 133, 0.08)';
     ctx.fillRect(sx, shellTop + 4, 20, basementBot - shellTop - 8);
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.35)';
+    ctx.strokeStyle = 'rgba(66, 174, 133, 0.35)';
     ctx.lineWidth = 1;
     ctx.strokeRect(sx, shellTop + 4, 20, basementBot - shellTop - 8);
 
     // Guide cable
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.3)';
+    ctx.strokeStyle = 'rgba(66, 174, 133, 0.3)';
     ctx.beginPath();
     ctx.moveTo(sx + 10, shellTop + 4);
     ctx.lineTo(sx + 10, basementBot - 4);
@@ -255,7 +255,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   });
 
   // --- RIGHT PLATE: CIRCULAR MULTI-PURPOSE THEATER PLAN (Ø ~148 M · 4.030 SEATS) ---
-  drawEditorialCard(ctx, 604, 78, 308, 404, { accent: BP_COLORS.blue, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 604, 78, 308, 404, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 10px "Inter Tight", sans-serif';
   ctx.textAlign = 'center';
@@ -274,7 +274,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   // Outer structural shell
   ctx.beginPath();
   ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-  ctx.fillStyle = '#eef5fb';
+  ctx.fillStyle = '#edf7fc';
   ctx.fill();
   ctx.strokeStyle = BP_COLORS.blue;
   ctx.lineWidth = 2.2;
@@ -284,7 +284,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
   [92, 74, 56].forEach((r, idx) => {
     ctx.beginPath();
     ctx.arc(cx, cy, r, -Math.PI * 0.15, Math.PI * 1.15);
-    ctx.strokeStyle = idx === 0 ? 'rgba(37,88,156,0.55)' : 'rgba(37,88,156,0.35)';
+    ctx.strokeStyle = idx === 0 ? 'rgba(171,105,206,0.55)' : 'rgba(171,105,206,0.35)';
     ctx.lineWidth = 10;
     ctx.stroke();
   });
@@ -317,7 +317,7 @@ function drawApecCenterSpatial(ctx, t, { focusZone }) {
     const alpha = Math.max(0, 1 - (waveR - 34) / 68) * 0.45;
     ctx.beginPath();
     ctx.arc(cx, cy - 12, waveR, 0.15 * Math.PI, 0.85 * Math.PI);
-    ctx.strokeStyle = `rgba(37, 88, 156, ${alpha.toFixed(2)})`;
+    ctx.strokeStyle = `rgba(171, 105, 206, ${alpha.toFixed(2)})`;
     ctx.lineWidth = 1.6;
     ctx.stroke();
   }
@@ -401,7 +401,7 @@ function drawApecCenterOperational(ctx, t, { focusZone }) {
 
     // Animated conduit line in center
     const lineY = st.y + 38;
-    ctx.strokeStyle = 'rgba(3, 24, 29, 0.14)';
+    ctx.strokeStyle = 'rgba(17, 17, 17, 0.14)';
     ctx.lineWidth = 8;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -428,7 +428,7 @@ function drawApecCenterOperational(ctx, t, { focusZone }) {
       ctx.fill();
       ctx.beginPath();
       ctx.arc(px, lineY, 8.5, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(3, 24, 29, 0.14)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.14)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -441,7 +441,7 @@ function drawApecCenterOperational(ctx, t, { focusZone }) {
     ctx.textAlign = 'left';
 
     // Right target hall box
-    drawEditorialCard(ctx, 648, st.y, 264, 76, { accent: st.color, fill: '#fbfefe' });
+    drawEditorialCard(ctx, 648, st.y, 264, 76, { accent: st.color, fill: '#ffffff' });
     ctx.fillStyle = st.color;
     ctx.font = '700 9.5px "Inter Tight", sans-serif';
     ctx.fillText('KHÔNG GIAN CHỨC NĂNG', 662, st.y + 22);
@@ -551,21 +551,21 @@ const BDD_OPS_ZONES = [
 
 // Deterministic skyline profile for ~15 coastal towers stepping toward the sea (max ~40 floors)
 const BDD_TOWERS = [
-  { x: 74, w: 32, h: 132, floors: 28, c: '#d9ecf0' },
+  { x: 74, w: 32, h: 132, floors: 28, c: '#d4eef8' },
   { x: 112, w: 36, h: 174, floors: 36, c: '#ffffff' },
-  { x: 154, w: 38, h: 198, floors: 40, c: '#eef7f9', peak: true },
+  { x: 154, w: 38, h: 198, floors: 40, c: '#edf7fc', peak: true },
   { x: 198, w: 34, h: 162, floors: 34, c: '#ffffff' },
-  { x: 238, w: 36, h: 186, floors: 38, c: '#e3f1f4' },
+  { x: 238, w: 36, h: 186, floors: 38, c: '#e4f4fa' },
   { x: 280, w: 38, h: 202, floors: 40, c: '#ffffff', peak: true },
-  { x: 324, w: 34, h: 168, floors: 35, c: '#eef7f9' },
+  { x: 324, w: 34, h: 168, floors: 35, c: '#edf7fc' },
   { x: 364, w: 36, h: 190, floors: 39, c: '#ffffff' },
-  { x: 406, w: 34, h: 154, floors: 32, c: '#e3f1f4' },
+  { x: 406, w: 34, h: 154, floors: 32, c: '#e4f4fa' },
   { x: 446, w: 36, h: 176, floors: 37, c: '#ffffff' },
-  { x: 488, w: 34, h: 148, floors: 31, c: '#eef7f9' },
+  { x: 488, w: 34, h: 148, floors: 31, c: '#edf7fc' },
   { x: 528, w: 32, h: 134, floors: 28, c: '#ffffff' },
-  { x: 566, w: 32, h: 118, floors: 25, c: '#e3f1f4' },
+  { x: 566, w: 32, h: 118, floors: 25, c: '#e4f4fa' },
   { x: 604, w: 30, h: 102, floors: 22, c: '#ffffff' },
-  { x: 640, w: 28, h: 86, floors: 18, c: '#eef7f9' },
+  { x: 640, w: 28, h: 86, floors: 18, c: '#edf7fc' },
 ];
 
 function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
@@ -580,7 +580,7 @@ function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
 
   // Height datum line for ~40 floors
   const peakY = baseY - 202;
-  ctx.strokeStyle = 'rgba(217, 130, 24, 0.35)';
+  ctx.strokeStyle = 'rgba(255, 204, 0, 0.35)';
   ctx.lineWidth = 1;
   ctx.setLineDash([5, 5]);
   ctx.beginPath();
@@ -614,7 +614,7 @@ function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
 
   // Stylized plaza canopy & trees
   for (let px = 688; px <= 736; px += 22) {
-    ctx.strokeStyle = '#3b6d5b';
+    ctx.strokeStyle = '#42AE85';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(px, baseY - 12);
@@ -622,7 +622,7 @@ function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(px, baseY - 32, 8, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(30, 122, 86, 0.2)';
+    ctx.fillStyle = 'rgba(66, 174, 133, 0.2)';
     ctx.fill();
     ctx.strokeStyle = BP_COLORS.green;
     ctx.lineWidth = 1;
@@ -641,17 +641,17 @@ function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
     const ty = baseY - tw.h;
     ctx.fillStyle = tw.c;
     ctx.fillRect(tw.x, ty, tw.w, tw.h);
-    ctx.strokeStyle = tw.peak ? BP_COLORS.amber : 'rgba(3, 24, 29, 0.34)';
+    ctx.strokeStyle = tw.peak ? BP_COLORS.amber : 'rgba(17, 17, 17, 0.34)';
     ctx.lineWidth = tw.peak ? 1.6 : 1.1;
     ctx.strokeRect(tw.x, ty, tw.w, tw.h);
 
     // Subtle crown setback
-    ctx.fillStyle = tw.peak ? BP_COLORS.amberSoft : 'rgba(14, 124, 134, 0.08)';
+    ctx.fillStyle = tw.peak ? BP_COLORS.amberSoft : 'rgba(66, 174, 133, 0.08)';
     ctx.fillRect(tw.x + 4, ty - 6, tw.w - 8, 6);
     ctx.strokeRect(tw.x + 4, ty - 6, tw.w - 8, 6);
 
     // Architectural floor lines
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.16)';
+    ctx.strokeStyle = 'rgba(66, 174, 133, 0.16)';
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     for (let fy = ty + 10; fy < baseY - 6; fy += 10) {
@@ -670,11 +670,11 @@ function drawBaiDatDoSpatial(ctx, t, { focusZone }) {
   });
 
   // Ground podium datum line
-  ctx.fillStyle = '#c5d7dc';
+  ctx.fillStyle = '#d2d2ce';
   ctx.fillRect(52, baseY, 862, 7);
 
   // --- BOTTOM PLATE: MASTERPLAN ALIGNMENT ALONG ĐẠI LỘ APEC (88,4 HA) ---
-  drawEditorialCard(ctx, 52, 348, 862, 138, { accent: BP_COLORS.blue, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 52, 348, 862, 138, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('TỔ CHỨC MẶT BẰNG DỌC TRỤC ĐẠI LỘ APEC · QUY MÔ ~88,4 HA', 70, 372);
@@ -777,7 +777,7 @@ function drawBaiDatDoOperational(ctx, t, { focusZone }) {
   });
 
   // Bottom MICE Shuttle & Urban Economy Operational Loop
-  drawEditorialCard(ctx, 46, 308, 868, 174, { accent: BP_COLORS.teal, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 46, 308, 868, 174, { accent: BP_COLORS.teal, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.teal;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('VÒNG TUẦN HOÀN LƯU TRÚ – HỘI NGHỊ MICE TRÊN TRỤC ĐẠI LỘ APEC', 66, 334);

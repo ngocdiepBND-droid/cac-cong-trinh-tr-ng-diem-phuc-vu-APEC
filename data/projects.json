@@ -14,31 +14,36 @@
     {
       "id": "aviation",
       "name": "Hàng không & Phụ trợ",
-      "color": "#0e7c86",
+      "color": "#24A4D3",
+      "inkColor": "#ffffff",
       "icon": "plane"
     },
     {
       "id": "transport",
       "name": "Hạ tầng giao thông",
-      "color": "#c97a16",
+      "color": "#FFCC00",
+      "inkColor": "#111111",
       "icon": "route"
     },
     {
       "id": "venue",
       "name": "Tâm điểm APEC",
-      "color": "#c2412d",
+      "color": "#E1674C",
+      "inkColor": "#ffffff",
       "icon": "pavilion"
     },
     {
       "id": "urban-hospitality",
       "name": "Đô thị & Nghỉ dưỡng",
-      "color": "#25589c",
+      "color": "#98C44C",
+      "inkColor": "#111111",
       "icon": "building"
     },
     {
       "id": "digital-water",
       "name": "Hạ tầng số & Nguồn nước",
-      "color": "#1e7a56",
+      "color": "#42AE85",
+      "inkColor": "#ffffff",
       "icon": "infrastructure"
     }
   ],

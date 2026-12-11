@@ -1,29 +1,33 @@
 /* ==========================================================================
-   Bản đồ tương tác – 11 công trình trọng điểm phục vụ APEC 2027 tại Phú Quốc
+   Bản đồ tương tác – Các công trình trọng điểm phục vụ APEC tại Phú Quốc
    Built directly on the original coastal Phú Quốc SVG base map
-   Palette (harmonized directly with original map):
-     - Sea / Ocean: #cdeef1
-     - Land Ivory:  #fcfefe
-     - Coastline:   #8fcfd6
-     - Teal Accent: #127985 / #2fa7b3
-     - Deep Ink:    #03181d / #24393e
-     - Clean White: #ffffff
+   Brand Palette (priority: Orange, Yellow, Green/Sky, Black, bright White):
+     - Orange: #E1674C   - Yellow: #FFCC00
+     - Turq:   #42AE85   - Lime:   #98C44C
+     - Sky:    #24A4D3   - Purple: #AB69CE
+     - Black:  #111111   - White:  #FFFFFF
    ========================================================================== */
 
 :root {
-  --pq-sky: #cdeef1;
-  --pq-land: #fcfefe;
-  --pq-coast: #8fcfd6;
-  --pq-sea: #2fa7b3;
-  --pq-sead: #127985;
-  --pq-ink: #03181d;
-  --pq-ink2: #24393e;
-  --pq-muted: #5b7278;
-  --pq-surface: #ffffff;
-  --pq-surface-soft: #f5fafa;
-  --pq-border: rgba(3, 24, 29, 0.11);
-  --pq-border-strong: rgba(3, 24, 29, 0.18);
-  --pq-shadow: 0 12px 34px rgba(3, 24, 29, 0.12);
+  --pq-turq: #42AE85;
+  --pq-lime: #98C44C;
+  --pq-yellow: #FFCC00;
+  --pq-orange: #E1674C;
+  --pq-purple: #AB69CE;
+  --pq-sky: #E4F4FA;
+  --pq-sky-vivid: #24A4D3;
+  --pq-land: #FFFFFF;
+  --pq-coast: #7BC9E6;
+  --pq-sea: #24A4D3;
+  --pq-sead: #E1674C;
+  --pq-ink: #111111;
+  --pq-ink2: #2E2E2E;
+  --pq-muted: #666666;
+  --pq-surface: #FFFFFF;
+  --pq-surface-soft: #F7F7F5;
+  --pq-border: rgba(17, 17, 17, 0.11);
+  --pq-border-strong: rgba(17, 17, 17, 0.20);
+  --pq-shadow: 0 12px 34px rgba(17, 17, 17, 0.10);
   --pq-font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --pq-font-body: "Manrope", system-ui, -apple-system, sans-serif;
   --pq-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,7 +56,26 @@ body {
   overflow: visible !important;
   background: #ffffff;
   font-family: var(--pq-font-body) !important;
-  color: var(--pq-ink);
+  color: var(--pq-ink) !important;
+  --ink: #111111;
+  --ink2: #2e2e2e;
+  --ash: #666666;
+  --peb: #e2e2e0;
+  --sea: #24A4D3;
+  --sead: #E1674C;
+  --sky: #E4F4FA;
+}
+
+#zacPQ.zac p {
+  color: var(--pq-ink2) !important;
+}
+
+#zacPQ.zac .pq-sb-sub,
+#zacPQ.zac .pq-fc-loc,
+#zacPQ.zac .pq-model-bar-sub,
+#zacPQ.zac .pq-fig-caption,
+#zacPQ.zac .pq-dos-footer-note {
+  color: var(--pq-muted) !important;
 }
 
 #zacPQ.zac .map {
@@ -62,7 +85,7 @@ body {
   padding: 0 !important;
   margin: 0 !important;
   background: var(--pq-sky);
-  border-bottom: 1px solid rgba(3, 24, 29, 0.12);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
 }
 
 #zacPQ.zac .pin {
@@ -84,6 +107,7 @@ body {
 
 /* --------------------------------------------------------------------------
    Original Phú Quốc SVG Base Map Styling (100% Preserved Geometry)
+   Re-themed cleanly to Sky/White/Black/Orange/Yellow/Turq palette
    -------------------------------------------------------------------------- */
 #zacPQ .msv {
   position: absolute;
@@ -98,6 +122,84 @@ body {
 
 #zacPQ .msv.is-panning {
   cursor: grabbing;
+}
+
+#zacPQ .msv .sea,
+#zacPQ .msv .water {
+  fill: var(--pq-sky) !important;
+}
+
+#zacPQ .msv .land path {
+  fill: #ffffff !important;
+  stroke: var(--pq-coast) !important;
+}
+
+#zacPQ .msv .rd2 {
+  stroke: #eaedee !important;
+}
+
+#zacPQ .msv .rd1 {
+  stroke: #cfd6d9 !important;
+}
+
+#zacPQ .msv .air-a {
+  fill: #f4f8fa !important;
+  stroke: #a5d5e9 !important;
+}
+
+#zacPQ .msv .air-r {
+  stroke: #111111 !important;
+}
+
+#zacPQ .msv .air-t {
+  fill: #2e2e2e !important;
+}
+
+#zacPQ .msv .recl {
+  fill: rgba(225, 103, 76, 0.22) !important;
+  stroke: #E1674C !important;
+}
+
+#zacPQ .msv .apb {
+  fill: #111111 !important;
+}
+
+#zacPQ .msv .r975 {
+  stroke: #FFCC00 !important;
+  opacity: 0.78;
+}
+
+#zacPQ .msv .lrtt,
+#zacPQ .msv .lrtb {
+  stroke: #111111 !important;
+}
+
+#zacPQ .msv .lrt {
+  stroke: #ffffff !important;
+}
+
+#zacPQ .msv .dl {
+  stroke: #E1674C !important;
+}
+
+#zacPQ .msv .tram rect {
+  fill: #E1674C !important;
+  stroke: #ffffff !important;
+}
+
+#zacPQ .msv .st circle {
+  fill: #ffffff !important;
+  stroke: #111111 !important;
+}
+
+#zacPQ .msv .st text {
+  fill: #111111 !important;
+  stroke: #ffffff !important;
+}
+
+#zacPQ .msv .pl text {
+  fill: #666666 !important;
+  stroke: #ffffff !important;
 }
 
 /* Hide static old pin2 markers once our 11 interactive data pins mount,
@@ -131,7 +233,7 @@ body {
 }
 
 #zacPQ .map[data-focus-layer="k-lrt"] .msv .r975 {
-  opacity: 0.16;
+  opacity: 0.18;
 }
 
 #zacPQ .map[data-focus-layer="k-dt"] .msv .r975 {
@@ -295,7 +397,7 @@ body {
   fill: var(--cat-color, var(--pq-sead));
   stroke: #ffffff;
   stroke-width: 2.2px;
-  filter: drop-shadow(0 3px 6px rgba(3, 24, 29, 0.26));
+  filter: drop-shadow(0 3px 6px rgba(17, 17, 17, 0.24));
 }
 
 #zacPQ .msv .pq-pin.is-selected .pq-pin-shell {
@@ -312,7 +414,7 @@ body {
   font-family: var(--pq-font-display) !important;
   font-size: 11px;
   font-weight: 700;
-  fill: #ffffff;
+  fill: var(--cat-ink, #ffffff);
   text-anchor: middle;
   dominant-baseline: central;
   font-variant-numeric: tabular-nums;
@@ -503,7 +605,7 @@ body {
 
 .pq-sb-search-input:focus {
   background: #ffffff;
-  border-color: var(--pq-sea);
+  border-color: var(--pq-orange);
 }
 
 .pq-sb-search-clear {
@@ -521,7 +623,7 @@ body {
 }
 
 .pq-sb-search-clear:hover {
-  background: rgba(3, 24, 29, 0.06);
+  background: rgba(17, 17, 17, 0.06);
   color: var(--pq-ink) !important;
 }
 
@@ -608,8 +710,8 @@ body {
 }
 
 .pq-proj-item.is-selected {
-  background: #e9f6f8 !important;
-  border-color: rgba(18, 121, 133, 0.36);
+  background: rgba(225, 103, 76, 0.08) !important;
+  border-color: rgba(225, 103, 76, 0.44);
 }
 
 .pq-proj-badge {
@@ -671,7 +773,7 @@ body {
   border-radius: 10px;
   background: var(--pq-ink) !important;
   color: #ffffff !important;
-  box-shadow: 0 10px 26px rgba(3, 24, 29, 0.22);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.22);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -683,7 +785,7 @@ body {
 }
 
 .pq-scroll-cue:hover {
-  background: var(--pq-sead) !important;
+  background: var(--pq-orange) !important;
   transform: translateX(-50%) translateY(-2px);
 }
 
@@ -933,7 +1035,7 @@ body {
   border-radius: 10px;
   background: var(--pq-ink);
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(3, 24, 29, 0.25);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.26);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.14s ease, visibility 0.14s ease;
@@ -950,7 +1052,7 @@ body {
   gap: 6px;
   font-size: 11px;
   font-weight: 600;
-  color: #9edde3;
+  color: var(--pq-yellow);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1095,7 +1197,7 @@ body {
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(3, 24, 29, 0.18) transparent;
+  scrollbar-color: rgba(17, 17, 17, 0.18) transparent;
 }
 
 .pq-proj-tab {
@@ -1126,7 +1228,7 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 5px;
-  background: #ebf3f5;
+  background: #f1f1ef;
   color: var(--pq-ink2);
   font-family: var(--pq-font-display);
   font-size: 11px;
@@ -1140,14 +1242,14 @@ body {
 }
 
 .pq-proj-tab.is-active {
-  background: #e9f6f8 !important;
-  border-color: var(--cat-color, var(--pq-sead));
+  background: rgba(255, 204, 0, 0.14) !important;
+  border-color: var(--cat-color, var(--pq-orange));
   color: var(--pq-ink) !important;
 }
 
 .pq-proj-tab.is-active .pq-proj-tab-num {
-  background: var(--cat-color, var(--pq-sead));
-  color: #ffffff;
+  background: var(--cat-color, var(--pq-orange));
+  color: var(--cat-ink, #ffffff);
 }
 
 /* Dedicated Single-Project Spotlight Stage */
@@ -1194,6 +1296,7 @@ body {
   font-family: var(--pq-font-display);
   font-size: 15px;
   font-weight: 800;
+  color: var(--pq-orange);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1285,8 +1388,8 @@ body {
   gap: 4px;
   padding: 4px;
   border-radius: 10px;
-  background: #e7f2f4;
-  border: 1px solid rgba(3, 24, 29, 0.08);
+  background: #f0f0ee;
+  border: 1px solid rgba(17, 17, 17, 0.08);
 }
 
 .pq-seg-btn {
@@ -1309,7 +1412,7 @@ body {
 .pq-seg-btn.is-active {
   background: #ffffff !important;
   color: var(--pq-ink) !important;
-  box-shadow: 0 1px 4px rgba(3, 24, 29, 0.12);
+  box-shadow: 0 1px 4px rgba(17, 17, 17, 0.12);
 }
 
 /* Interactive Animated Model Stage */
@@ -1317,8 +1420,8 @@ body {
   margin-top: 26px;
   padding: 20px 22px 18px;
   border-radius: 14px;
-  background: #f5fbfc;
-  border: 1px solid rgba(18, 121, 133, 0.16);
+  background: #fafafa;
+  border: 1px solid rgba(17, 17, 17, 0.12);
 }
 
 .pq-model-bar {
@@ -1391,7 +1494,7 @@ body {
 .pq-model-canvas {
   background: #ffffff;
   border-radius: 10px;
-  border: 1px solid rgba(3, 24, 29, 0.08);
+  border: 1px solid rgba(17, 17, 17, 0.09);
   padding: 10px;
   overflow-x: auto;
 }
@@ -1405,7 +1508,7 @@ body {
 
 .pq-model-canvas:has(.pq-bp-wrap) {
   padding: 0;
-  border: 1px solid rgba(3, 24, 29, 0.1);
+  border: 1px solid rgba(17, 17, 17, 0.11);
   background: #ffffff;
   overflow: hidden;
 }
@@ -1417,7 +1520,7 @@ body {
 
 .pq-bp-stage {
   width: 100%;
-  background: #f6fbfc;
+  background: #ffffff;
   overflow-x: auto;
 }
 
@@ -1474,7 +1577,7 @@ body {
 }
 
 .pq-bp-zone-btn:focus-visible {
-  outline: 2px solid var(--pq-sea);
+  outline: 2px solid var(--pq-orange);
   outline-offset: 2px;
 }
 
@@ -1516,21 +1619,21 @@ body {
   font-family: var(--pq-font-display);
   font-size: 12.5px;
   font-weight: 700;
-  fill: #127985;
+  fill: #E1674C;
 }
 
 .pq-m-title-xs {
   font-family: var(--pq-font-display);
   font-size: 12.5px;
   font-weight: 700;
-  fill: #03181d;
+  fill: #111111;
 }
 
 .pq-m-label-sm {
   font-family: var(--pq-font-body);
   font-size: 11.5px;
   font-weight: 500;
-  fill: #486168;
+  fill: #444444;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1538,7 +1641,7 @@ body {
   font-family: var(--pq-font-body);
   font-size: 10.5px;
   font-weight: 500;
-  fill: #5b7278;
+  fill: #666666;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1546,14 +1649,14 @@ body {
   font-family: var(--pq-font-body);
   font-size: 11px;
   font-weight: 700;
-  fill: #03181d;
+  fill: #111111;
 }
 
 .pq-m-metric-sm {
   font-family: var(--pq-font-display);
   font-size: 12.5px;
   font-weight: 700;
-  fill: #0e7c86;
+  fill: #E1674C;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1723,8 +1826,8 @@ body {
 }
 
 .pq-pager-card:hover {
-  background: #ebf6f8;
-  border-color: var(--pq-sead);
+  background: rgba(255, 204, 0, 0.12);
+  border-color: var(--pq-orange);
 }
 
 .pq-pager-dir {
@@ -1803,7 +1906,7 @@ body {
 .pq-pager-card:focus-visible,
 .pq-dos-top-btn:focus-visible,
 .pq-ch-locate-btn:focus-visible {
-  outline: 2px solid var(--pq-sea);
+  outline: 2px solid var(--pq-orange);
   outline-offset: 2px;
 }
 

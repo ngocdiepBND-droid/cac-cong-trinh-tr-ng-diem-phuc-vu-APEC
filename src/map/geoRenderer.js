@@ -86,7 +86,7 @@ export function createGeoRenderer({
     const geom = project.feature?.geometry;
     if (!geom) continue;
 
-    const color = project.categoryInfo?.color || '#127985';
+    const color = project.categoryInfo?.color || '#E1674C';
 
     if (geom.type === 'Polygon' && Array.isArray(geom.coordinates?.[0])) {
       const d = geom.coordinates.map(ringToPath).join(' ');
@@ -118,7 +118,8 @@ export function createGeoRenderer({
   // 2. Mount all 11 numbered interactive pins
   for (const project of projects) {
     const [px, py] = project.pin;
-    const color = project.categoryInfo?.color || '#127985';
+    const color = project.categoryInfo?.color || '#E1674C';
+    const inkColor = project.categoryInfo?.inkColor || '#ffffff';
     const anchor = project.labelAnchor === 'end' ? 'end' : 'start';
     const labelX = anchor === 'end' ? -20 : 20;
 
@@ -128,7 +129,7 @@ export function createGeoRenderer({
       role: 'button',
       'aria-label': `${project.number}. ${project.name}`,
       'data-project-id': project.id,
-      style: `--cat-color: ${color}`,
+      style: `--cat-color: ${color}; --cat-ink: ${inkColor}`,
       transform: `translate(${px} ${py}) scale(${currentScale})`,
     });
 

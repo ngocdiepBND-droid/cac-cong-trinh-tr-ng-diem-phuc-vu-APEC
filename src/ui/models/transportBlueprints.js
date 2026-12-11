@@ -146,7 +146,7 @@ function drawArticulatedTrain(ctx, poly, u, color = BP_COLORS.teal, flip = false
     ctx.stroke();
 
     // Crisp side windows
-    ctx.fillStyle = 'rgba(232, 249, 251, 0.9)';
+    ctx.fillStyle = 'rgba(228, 244, 250, 0.9)';
     ctx.fillRect(-8, -3, 5, 4);
     ctx.fillRect(-1.5, -3, 5, 4);
     ctx.fillRect(5, -3, 4, 4);
@@ -185,7 +185,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
   ctx.beginPath();
   ctx.rect(40, groundY, 880, 114);
   ctx.clip();
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.08)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.08)';
   ctx.lineWidth = 1;
   for (let x = 20; x < 980; x += 18) {
     ctx.beginPath();
@@ -196,7 +196,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
   ctx.restore();
 
   // Crisp ground datum line
-  ctx.strokeStyle = '#7fa99a';
+  ctx.strokeStyle = '#98C44C';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(40, groundY);
@@ -209,8 +209,8 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
   ctx.fillText('Mặt đất tự nhiên ±0.00 m', 48, groundY + 16);
 
   // Elevated viaduct T-piers (Section 1)
-  ctx.fillStyle = '#c5dce0';
-  ctx.strokeStyle = '#6f9aa2';
+  ctx.fillStyle = '#b8e1f1';
+  ctx.strokeStyle = '#24A4D3';
   ctx.lineWidth = 1.2;
   for (let px = 88; px <= 204; px += 38) {
     ctx.fillRect(px - 4, 178, 8, groundY - 178);
@@ -220,7 +220,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
     ctx.strokeRect(px - 11, 174, 22, 6);
   }
   // Viaduct girder beam
-  ctx.fillStyle = '#d7e9ec';
+  ctx.fillStyle = '#d5eef7';
   ctx.fillRect(68, 170, 146, 8);
   ctx.strokeRect(68, 170, 146, 8);
 
@@ -247,7 +247,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
   ctx.lineWidth = 1.4;
   ctx.stroke();
   // Truss lines
-  ctx.strokeStyle = 'rgba(37, 88, 156, 0.2)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.2)';
   ctx.beginPath();
   for (let gx = 778; gx < 900; gx += 16) {
     ctx.moveTo(gx, 188);
@@ -267,7 +267,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
 
   // Underground tunnel casing & portal
   ctx.save();
-  ctx.strokeStyle = '#25589c';
+  ctx.strokeStyle = '#24A4D3';
   ctx.lineWidth = 24;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -277,7 +277,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
   ctx.lineTo(892, 316);
   ctx.stroke();
 
-  ctx.strokeStyle = '#edf5fb';
+  ctx.strokeStyle = '#edf7fc';
   ctx.lineWidth = 19;
   ctx.stroke();
   ctx.restore();
@@ -320,7 +320,7 @@ function drawLrtSpatial(ctx, t, { focusZone }) {
       const pulse = 8 + ((t * 18) % 10);
       ctx.beginPath();
       ctx.arc(st.x, st.y, pulse, 0, Math.PI * 2);
-      ctx.strokeStyle = isUnder ? 'rgba(37,88,156,0.45)' : 'rgba(14,124,134,0.45)';
+      ctx.strokeStyle = isUnder ? 'rgba(36,164,211,0.45)' : 'rgba(36,164,211,0.45)';
       ctx.lineWidth = 1.6;
       ctx.stroke();
     }
@@ -461,7 +461,7 @@ function drawLrtOperational(ctx, t, { focusZone }) {
   ctx.fillText('Giải tỏa khu sự kiện', 780, 290);
 
   // Center double-track signaling diagram
-  drawEditorialCard(ctx, 228, 92, 504, 224, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 228, 92, 504, 224, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('HÀNH LANG ĐƯỜNG SẮT ĐÔI · ĐIỀU ĐỘ TỰ ĐỘNG QUA 6 NHÀ GA', 246, 116);
@@ -501,7 +501,7 @@ function drawLrtOperational(ctx, t, { focusZone }) {
 
   midStations.forEach((label, idx) => {
     const sx = xStart + ((idx + 1) / 5) * (xEnd - xStart);
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.2)';
+    ctx.strokeStyle = 'rgba(36, 164, 211, 0.2)';
     ctx.lineWidth = 1.5;
     ctx.setLineDash([3, 3]);
     ctx.beginPath();
@@ -528,7 +528,7 @@ function drawLrtOperational(ctx, t, { focusZone }) {
     drawRoundedRect(ctx, sx - 22, (trackTopY + trackBotY) / 2 - 11, 44, 22, 5);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(3, 24, 29, 0.16)';
+    ctx.strokeStyle = 'rgba(17, 17, 17, 0.16)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -690,7 +690,7 @@ function drawVehicle(ctx, x, y, len, w, color, dir = 1) {
   ctx.fillStyle = color;
   ctx.fill();
   // Windshield
-  ctx.fillStyle = 'rgba(230, 248, 252, 0.85)';
+  ctx.fillStyle = 'rgba(228, 244, 250, 0.85)';
   ctx.fillRect(len * 0.14, -w * 0.34, len * 0.22, w * 0.68);
   ctx.restore();
 }
@@ -721,14 +721,14 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
 
   // Central LRT Reserve Corridor
   const lrtY = upperY + laneH * 5;
-  ctx.fillStyle = '#e7f2ee';
+  ctx.fillStyle = '#eef7df';
   ctx.fillRect(planX, lrtY, planW, 32);
   ctx.strokeStyle = BP_COLORS.amber;
   ctx.lineWidth = 1.4;
   ctx.strokeRect(planX, lrtY, planW, 32);
 
   // Dual LRT rails inside central reserve
-  ctx.strokeStyle = '#6c878f';
+  ctx.strokeStyle = '#666666';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(planX + 6, lrtY + 11);
@@ -764,15 +764,15 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
 
   // 5-lane Southbound vehicles (moving right)
   const southVehicles = [
-    { lane: 0, speed: 62, offset: 0.1, len: 18, color: '#e6f4f6' },
+    { lane: 0, speed: 62, offset: 0.1, len: 18, color: '#e8f5fa' },
     { lane: 0, speed: 62, offset: 0.62, len: 24, color: BP_COLORS.tealBright },
     { lane: 1, speed: 78, offset: 0.25, len: 16, color: '#ffffff' },
-    { lane: 1, speed: 78, offset: 0.78, len: 16, color: '#d7edf0' },
+    { lane: 1, speed: 78, offset: 0.78, len: 16, color: '#dff2f9' },
     { lane: 2, speed: 92, offset: 0.05, len: 15, color: '#ffffff' },
     { lane: 2, speed: 92, offset: 0.52, len: 16, color: BP_COLORS.amberLight },
-    { lane: 3, speed: 84, offset: 0.36, len: 16, color: '#e6f4f6' },
+    { lane: 3, speed: 84, offset: 0.36, len: 16, color: '#e8f5fa' },
     { lane: 4, speed: 56, offset: 0.18, len: 26, color: BP_COLORS.tealBright },
-    { lane: 4, speed: 56, offset: 0.72, len: 22, color: '#d7edf0' },
+    { lane: 4, speed: 56, offset: 0.72, len: 22, color: '#dff2f9' },
   ];
   southVehicles.forEach((v) => {
     const x = planX + ((v.offset * planW + t * v.speed) % (planW + 60)) - 30;
@@ -782,12 +782,12 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
 
   // 5-lane Northbound vehicles (moving left)
   const northVehicles = [
-    { lane: 0, speed: 58, offset: 0.2, len: 24, color: '#cfe7ec' },
+    { lane: 0, speed: 58, offset: 0.2, len: 24, color: '#cbe9f5' },
     { lane: 0, speed: 58, offset: 0.75, len: 18, color: '#ffffff' },
     { lane: 1, speed: 82, offset: 0.12, len: 16, color: '#ffffff' },
     { lane: 1, speed: 82, offset: 0.61, len: 16, color: BP_COLORS.amberLight },
     { lane: 2, speed: 90, offset: 0.4, len: 15, color: '#ffffff' },
-    { lane: 3, speed: 76, offset: 0.08, len: 16, color: '#e6f4f6' },
+    { lane: 3, speed: 76, offset: 0.08, len: 16, color: '#e8f5fa' },
     { lane: 3, speed: 76, offset: 0.54, len: 16, color: '#ffffff' },
     { lane: 4, speed: 60, offset: 0.3, len: 26, color: BP_COLORS.tealBright },
   ];
@@ -802,7 +802,7 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
   drawRoundedRect(ctx, lrtX - 42, lrtY + 5, 84, 12, 4);
   ctx.fillStyle = BP_COLORS.amber;
   ctx.fill();
-  ctx.fillStyle = '#fff5e0';
+  ctx.fillStyle = '#fff7d6';
   for (let wx = -32; wx <= 24; wx += 14) {
     ctx.fillRect(lrtX + wx, lrtY + 8, 9, 6);
   }
@@ -814,7 +814,7 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
   drawEntityTag(ctx, 822, lowerY + 44, '← 5 làn xe Hướng Sân bay', BP_COLORS.blue);
 
   // --- BOTTOM PLATE: SCALED 62 M ENGINEERING CROSS-SECTION ---
-  drawEditorialCard(ctx, 48, 276, 864, 214, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 48, 276, 864, 214, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('MẶT CẮT NGANG KỸ THUẬT ĐT.975 · TỔNG LỘ GIỚI 62 M', 66, 299);
@@ -836,7 +836,7 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
   const segs = [
     { w: 68, label: 'Hè & cây', fill: BP_COLORS.turf, stroke: BP_COLORS.green, type: 'walk' },
     { w: 274, label: '5 làn xe đi', fill: BP_COLORS.asphalt, stroke: BP_COLORS.teal, type: 'road', dir: 'R' },
-    { w: 120, label: 'Quỹ đất LRT', fill: '#f3f7f4', stroke: BP_COLORS.amber, type: 'lrt' },
+    { w: 120, label: 'Quỹ đất LRT', fill: '#f5f8ee', stroke: BP_COLORS.amber, type: 'lrt' },
     { w: 274, label: '5 làn xe về', fill: BP_COLORS.asphalt, stroke: BP_COLORS.blue, type: 'road', dir: 'L' },
     { w: 68, label: 'Hè & cây', fill: BP_COLORS.turf, stroke: BP_COLORS.green, type: 'walk' },
   ];
@@ -849,19 +849,19 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
     // Roadbed / pavement slab
     ctx.fillStyle = s.fill;
     ctx.fillRect(curX, deckY, s.w, 16);
-    ctx.strokeStyle = 'rgba(3,24,29,0.22)';
+    ctx.strokeStyle = 'rgba(17,17,17,0.22)';
     ctx.lineWidth = 1;
     ctx.strokeRect(curX, deckY, s.w, 16);
 
     // Sub-base foundation layer
-    ctx.fillStyle = '#dde7ea';
+    ctx.fillStyle = '#ebebea';
     ctx.fillRect(curX, deckY + 16, s.w, 22);
     ctx.strokeRect(curX, deckY + 16, s.w, 22);
 
     if (s.type === 'walk') {
       // Architectural tree symbol & light pole
       const tx = curX + s.w / 2;
-      ctx.strokeStyle = '#3b6b59';
+      ctx.strokeStyle = '#42AE85';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(tx, deckY);
@@ -869,7 +869,7 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(tx, deckY - 28, 12, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(30, 122, 86, 0.18)';
+      ctx.fillStyle = 'rgba(66, 174, 133, 0.18)';
       ctx.fill();
       ctx.strokeStyle = BP_COLORS.green;
       ctx.lineWidth = 1.2;
@@ -890,7 +890,7 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
         drawRoundedRect(ctx, cx - 10, deckY - 13, 20, 12, 3);
         ctx.fillStyle = s.dir === 'R' ? BP_COLORS.teal : BP_COLORS.blue;
         ctx.fill();
-        ctx.fillStyle = '#e8f8fb';
+        ctx.fillStyle = '#e6f5fb';
         ctx.fillRect(cx - 7, deckY - 11, 14, 5);
       });
     } else if (s.type === 'lrt') {
@@ -910,14 +910,14 @@ function drawDt975Spatial(ctx, t, { focusZone }) {
       drawRoundedRect(ctx, cx - 34, deckY - 24, 24, 22, 4);
       ctx.fillStyle = BP_COLORS.amber;
       ctx.fill();
-      ctx.fillStyle = '#fff8e8';
+      ctx.fillStyle = '#fff9e0';
       ctx.fillRect(cx - 30, deckY - 20, 16, 8);
 
       // Train front box on right track
       drawRoundedRect(ctx, cx + 10, deckY - 24, 24, 22, 4);
       ctx.fillStyle = BP_COLORS.teal;
       ctx.fill();
-      ctx.fillStyle = '#eaf8fa';
+      ctx.fillStyle = '#e6f5fb';
       ctx.fillRect(cx + 14, deckY - 20, 16, 8);
     }
 
@@ -1036,7 +1036,7 @@ function drawDt975Operational(ctx, t, { focusZone }) {
   }
 
   // Dedicated continuous dual-stream visualizer bar below cards
-  drawEditorialCard(ctx, 42, 348, 876, 138, { accent: BP_COLORS.teal, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 42, 348, 876, 138, { accent: BP_COLORS.teal, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.teal;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('PHÂN BỔ LƯU LƯỢNG SONG SONG TRÊN CÙNG HÀNH LANG 62 M', 60, 372);
@@ -1219,7 +1219,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
   ctx.fillRect(bx, by + 100, bw, 44);
 
   // Wide landscaped central ceremonial median
-  ctx.fillStyle = '#dff1e7';
+  ctx.fillStyle = '#eef7df';
   ctx.fillRect(bx, by + 66, bw, 34);
   ctx.strokeStyle = BP_COLORS.green;
   ctx.lineWidth = 1.2;
@@ -1230,7 +1230,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
     // Central median trees
     ctx.beginPath();
     ctx.arc(tx, by + 83, 8.5, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(30, 122, 86, 0.25)';
+    ctx.fillStyle = 'rgba(66, 174, 133, 0.25)';
     ctx.fill();
     ctx.strokeStyle = BP_COLORS.green;
     ctx.lineWidth = 1.1;
@@ -1240,7 +1240,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
     [by + 11, by + 155].forEach((ty) => {
       ctx.beginPath();
       ctx.arc(tx + 14, ty, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(30, 122, 86, 0.2)';
+      ctx.fillStyle = 'rgba(66, 174, 133, 0.2)';
       ctx.fill();
       ctx.strokeStyle = BP_COLORS.green;
       ctx.lineWidth = 0.9;
@@ -1275,7 +1275,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
   // Return traffic on lower carriageway
   for (let i = 0; i < 4; i++) {
     const rx = bx + bw - (((t * 64 + i * 190) % (bw + 80)) - 40);
-    drawVehicle(ctx, rx, by + 122, 18, 7, '#d8eef2', -1);
+    drawVehicle(ctx, rx, by + 122, 18, 7, '#dff2f9', -1);
   }
   ctx.restore();
 
@@ -1308,7 +1308,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
   ctx.textAlign = 'left';
 
   // --- BOTTOM PLATE: 68 M CROSS-SECTION + UNDERGROUND UTILITY TRENCH ---
-  drawEditorialCard(ctx, 52, 276, 856, 212, { accent: BP_COLORS.blue, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 52, 276, 856, 212, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('MẶT CẮT NGANG ~68 M & HỆ THỐNG HẠ TẦNG KỸ THUẬT NGẦM ĐỒNG BỘ', 70, 299);
@@ -1322,7 +1322,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
   const parts = [
     { w: 98, label: 'Hè & cây xanh', fill: BP_COLORS.turf, color: BP_COLORS.green, kind: 'walk' },
     { w: 226, label: 'Lòng đường đi', fill: BP_COLORS.asphalt, color: BP_COLORS.teal, kind: 'road' },
-    { w: 140, label: 'Cảnh quan giữa', fill: '#dff1e7', color: BP_COLORS.green, kind: 'median' },
+    { w: 140, label: 'Cảnh quan giữa', fill: '#eef7df', color: BP_COLORS.green, kind: 'median' },
     { w: 226, label: 'Lòng đường về', fill: BP_COLORS.asphalt, color: BP_COLORS.teal, kind: 'road' },
     { w: 98, label: 'Hè & cây xanh', fill: BP_COLORS.turf, color: BP_COLORS.green, kind: 'walk' },
   ];
@@ -1332,12 +1332,12 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
     drawDimensionLine(ctx, cx + 2, cx + p.w - 2, 352, p.label, p.color);
     ctx.fillStyle = p.fill;
     ctx.fillRect(cx, sy, p.w, 16);
-    ctx.strokeStyle = 'rgba(3,24,29,0.2)';
+    ctx.strokeStyle = 'rgba(17,17,17,0.2)';
     ctx.strokeRect(cx, sy, p.w, 16);
 
     if (p.kind === 'walk' || p.kind === 'median') {
       const mx = cx + p.w / 2;
-      ctx.strokeStyle = '#366855';
+      ctx.strokeStyle = '#42AE85';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(mx, sy);
@@ -1345,7 +1345,7 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(mx, sy - 26, p.kind === 'median' ? 14 : 11, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(30, 122, 86, 0.2)';
+      ctx.fillStyle = 'rgba(66, 174, 133, 0.2)';
       ctx.fill();
       ctx.strokeStyle = BP_COLORS.green;
       ctx.lineWidth = 1.2;
@@ -1355,9 +1355,9 @@ function drawApecBlvdSpatial(ctx, t, { focusZone }) {
   });
 
   // Underground earth strata + 3 visible utility conduits with animated pulses
-  ctx.fillStyle = '#e7f0f3';
+  ctx.fillStyle = '#f3f3f1';
   ctx.fillRect(sx, sy + 16, sw, 56);
-  ctx.strokeStyle = 'rgba(3,24,29,0.16)';
+  ctx.strokeStyle = 'rgba(17,17,17,0.16)';
   ctx.strokeRect(sx, sy + 16, sw, 56);
 
   const conduits = [
@@ -1441,7 +1441,7 @@ function drawApecBlvdOperational(ctx, t, { focusZone }) {
   });
 
   // Bottom Plate: Verified Progress Meter & 4 Delivery Milestones (2025 -> 2027)
-  drawEditorialCard(ctx, 44, 296, 872, 188, { accent: BP_COLORS.blue, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 44, 296, 872, 188, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('TIẾN ĐỘ THI CÔNG THỰC TẾ & CHUỖI HOÀN THIỆN 2025–2027', 64, 322);
@@ -1454,7 +1454,7 @@ function drawApecBlvdOperational(ctx, t, { focusZone }) {
   const pct = 0.595;
 
   drawRoundedRect(ctx, barX, barY, barW, barH, 6);
-  ctx.fillStyle = '#e4eef1';
+  ctx.fillStyle = '#f0f0ed';
   ctx.fill();
 
   const fillW = barW * pct;
@@ -1507,7 +1507,7 @@ function drawApecBlvdOperational(ctx, t, { focusZone }) {
     const sy = 404;
     ctx.beginPath();
     ctx.arc(sx + 6, sy + 6, 5, 0, Math.PI * 2);
-    ctx.fillStyle = st.done ? BP_COLORS.amber : '#c5d7dc';
+    ctx.fillStyle = st.done ? BP_COLORS.amber : '#d4d4d0';
     ctx.fill();
 
     ctx.fillStyle = st.done ? BP_COLORS.amber : BP_COLORS.muted;

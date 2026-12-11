@@ -39,7 +39,7 @@ const DD2_SPATIAL_ZONES = [
     id: 'catchment',
     label: 'Lưu vực & Suối thượng nguồn',
     badge: 'Đồi rừng trung tâm',
-    color: '#1e7a56',
+    color: '#42AE85',
     rect: [36, 62, 168, 434],
     desc: 'Lưu vực đồi núi và rừng phòng hộ khu vực trung tâm đảo Phú Quốc, dẫn các nhánh suối tự nhiên tích tụ nước mặt quanh năm về lòng hồ Dương Đông 2.',
   },
@@ -47,7 +47,7 @@ const DD2_SPATIAL_ZONES = [
     id: 'reservoir',
     label: 'Lòng hồ Dương Đông 2 (~4,7 triệu m³)',
     badge: 'Đầu tư ~3.537 tỷ',
-    color: '#25589c',
+    color: '#24A4D3',
     rect: [168, 92, 268, 376],
     desc: 'Lòng hồ chứa nước ngọt dung tích thiết kế khoảng 4,7 triệu m³ (tổng mức đầu tư điều chỉnh ~3.537 tỷ đồng), tạo nguồn dự trữ nước mặt chiến lược tại trung tâm đảo.',
   },
@@ -55,7 +55,7 @@ const DD2_SPATIAL_ZONES = [
     id: 'dam-spillway',
     label: 'Đập đầu mối & Tháp thu nước',
     badge: 'Điều tiết thủy lực',
-    color: '#d98218',
+    color: '#FFCC00',
     rect: [414, 128, 122, 304],
     desc: 'Đập chắn bê tông đầu mối kết hợp tràn điều tiết và tháp thu nước thô ngập nước, kiểm soát cao trình mực nước an toàn và dẫn nước ổn định sang cụm xử lý.',
   },
@@ -63,7 +63,7 @@ const DD2_SPATIAL_ZONES = [
     id: 'treatment',
     label: 'Cụm xử lý & Trạm bơm (~36.500 m³/ngày)',
     badge: 'Lắng · Lọc · Bơm áp lực',
-    color: '#0e7c86',
+    color: '#42AE85',
     rect: [536, 128, 174, 304],
     desc: 'Hệ thống bể lắng ly tâm, cụm lọc nhanh, bể chứa nước sạch và trạm bơm tăng áp đạt công suất cấp nước thiết kế khoảng 36.500 m³/ngày đêm.',
   },
@@ -71,7 +71,7 @@ const DD2_SPATIAL_ZONES = [
     id: 'distribution',
     label: 'Mạng cấp nước Dương Đông & APEC',
     badge: 'Hoàn thành trước 30/6/2027',
-    color: '#c2412d',
+    color: '#E1674C',
     rect: [716, 64, 210, 432],
     desc: 'Ba tuyến ống truyền tải áp lực bổ sung trực tiếp nước sạch cho khu vực đô thị trung tâm Dương Đông, khu dân cư – dịch vụ và hạ tầng du lịch phục vụ APEC 2027.',
   },
@@ -82,7 +82,7 @@ const DD2_OPS_ZONES = [
     id: 'dd2-cycle',
     label: 'Chu trình vận hành Dương Đông 2',
     badge: '4,7 triệu m³ · 36.500 m³/ngày',
-    color: '#0e7c86',
+    color: '#42AE85',
     rect: [42, 58, 876, 146],
     desc: 'Chu trình khép kín 4 công đoạn: tích trữ nước mặt (~4,7 triệu m³), điều tiết cửa thu mùa khô, xử lý đạt chuẩn (~36.500 m³/ngày đêm) và cấp nước đô thị – du lịch.',
   },
@@ -90,7 +90,7 @@ const DD2_OPS_ZONES = [
     id: 'island-grid',
     label: 'Liên kết hai hồ toàn đảo Phú Quốc',
     badge: 'Cửa Cạn (Bắc) + Dương Đông 2 (Giữa)',
-    color: '#25589c',
+    color: '#24A4D3',
     rect: [42, 222, 342, 286],
     desc: 'Hồ Dương Đông 2 tại trung tâm đảo phối hợp cùng Hồ Cửa Cạn ở phía Bắc tạo thành mạng lưới dự trữ nước mặt liên hoàn từ Bắc đảo tới cụm sự kiện Nam đảo.',
   },
@@ -98,7 +98,7 @@ const DD2_OPS_ZONES = [
     id: 'combined-metrics',
     label: 'Hợp lực 12,2 triệu m³ · 86.000 m³/ngày',
     badge: 'Hoàn thành trước 30/6/2027',
-    color: '#1e7a56',
+    color: '#42AE85',
     rect: [400, 222, 518, 286],
     desc: 'Cộng gộp Hồ Cửa Cạn (7,5 triệu m³ · 49.500 m³/ngày) và Hồ Dương Đông 2 (4,7 triệu m³ · 36.500 m³/ngày) đạt tổng dung tích 12,2 triệu m³ và tổng cấp 86.000 m³/ngày đêm.',
   },
@@ -135,15 +135,15 @@ function drawForestCanopy(ctx, x, y, r, alt = 0) {
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = alt % 2 === 0 ? 'rgba(30, 122, 86, 0.15)' : 'rgba(56, 144, 108, 0.12)';
+  ctx.fillStyle = alt % 2 === 0 ? 'rgba(66, 174, 133, 0.15)' : 'rgba(152, 196, 76, 0.12)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(30, 122, 86, 0.34)';
+  ctx.strokeStyle = 'rgba(66, 174, 133, 0.34)';
   ctx.lineWidth = 1;
   ctx.stroke();
 
   ctx.beginPath();
   ctx.arc(x, y, Math.max(1.5, r * 0.2), 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(30, 122, 86, 0.42)';
+  ctx.fillStyle = 'rgba(66, 174, 133, 0.42)';
   ctx.fill();
   ctx.restore();
 }
@@ -154,7 +154,7 @@ function drawForestCanopy(ctx, x, y, r, alt = 0) {
 function drawClarifierTank(ctx, cx, cy, r, t, phaseOffset = 0) {
   ctx.save();
   // Soft elevation shadow
-  ctx.shadowColor = 'rgba(3, 24, 29, 0.12)';
+  ctx.shadowColor = 'rgba(17, 17, 17, 0.12)';
   ctx.shadowBlur = 8;
   ctx.shadowOffsetY = 3;
   ctx.beginPath();
@@ -172,8 +172,8 @@ function drawClarifierTank(ctx, cx, cy, r, t, phaseOffset = 0) {
 
   // Clarifying turquoise water fill
   const wg = ctx.createRadialGradient(cx, cy, 4, cx, cy, r - 3);
-  wg.addColorStop(0, '#9be0eb');
-  wg.addColorStop(1, '#4db0c2');
+  wg.addColorStop(0, '#8fd2ec');
+  wg.addColorStop(1, '#24A4D3');
   ctx.beginPath();
   ctx.arc(cx, cy, r - 3, 0, Math.PI * 2);
   ctx.fillStyle = wg;
@@ -229,7 +229,7 @@ function drawUrbanGridCluster(ctx, x, y, w, h, color, kind) {
   // Miniature architectural plan inset on the right edge of the block
   const gx = x + w - 58;
   const gy = y + 14;
-  ctx.fillStyle = 'rgba(14, 124, 134, 0.06)';
+  ctx.fillStyle = 'rgba(36, 164, 211, 0.06)';
   drawRoundedRect(ctx, gx, gy, 48, h - 28, 5);
   ctx.fill();
 
@@ -240,7 +240,7 @@ function drawUrbanGridCluster(ctx, x, y, w, h, color, kind) {
       [gx + 6, gy + 22, 19, 14], [gx + 29, gy + 22, 13, 14],
       [gx + 6, gy + 41, 14, 12], [gx + 24, gy + 41, 18, 12],
     ];
-    ctx.fillStyle = 'rgba(14, 124, 134, 0.25)';
+    ctx.fillStyle = 'rgba(36, 164, 211, 0.25)';
     ctx.strokeStyle = color;
     ctx.lineWidth = 0.9;
     blocks.forEach(([bx, by, bw, bh]) => {
@@ -249,7 +249,7 @@ function drawUrbanGridCluster(ctx, x, y, w, h, color, kind) {
     });
   } else if (kind === 'service') {
     // Residential & service clusters around green courtyard
-    ctx.fillStyle = 'rgba(30, 122, 86, 0.18)';
+    ctx.fillStyle = 'rgba(66, 174, 133, 0.18)';
     ctx.beginPath();
     ctx.arc(gx + 24, gy + (h - 28) / 2, 10, 0, Math.PI * 2);
     ctx.fill();
@@ -259,7 +259,7 @@ function drawUrbanGridCluster(ctx, x, y, w, h, color, kind) {
       [gx + 5, gy + 7, 14, 10], [gx + 29, gy + 7, 14, 10],
       [gx + 5, gy + 42, 14, 10], [gx + 29, gy + 42, 14, 10],
     ].forEach(([bx, by, bw, bh]) => {
-      ctx.fillStyle = 'rgba(30, 122, 86, 0.26)';
+      ctx.fillStyle = 'rgba(66, 174, 133, 0.26)';
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeRect(bx, by, bw, bh);
     });
@@ -267,7 +267,7 @@ function drawUrbanGridCluster(ctx, x, y, w, h, color, kind) {
     // Coastal tourism & APEC corridor (stepped coastal pavilions + sea strip)
     ctx.fillStyle = BP_COLORS.sea;
     ctx.fillRect(gx + 34, gy + 2, 12, h - 32);
-    ctx.fillStyle = 'rgba(194, 65, 45, 0.24)';
+    ctx.fillStyle = 'rgba(225, 103, 76, 0.24)';
     ctx.strokeStyle = color;
     ctx.lineWidth = 0.9;
     for (let i = 0; i < 4; i++) {
@@ -291,15 +291,15 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   ctx.clip();
 
   // Warm parchment-ivory topographic land base
-  ctx.fillStyle = '#f8fbfa';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(28, 46, BP_W - 56, H_SPATIAL - 84);
 
   // --- 1. MULTI-TIER WATERSHED TOPOGRAPHIC CONTOURS (WEST FORESTED HILLS) ---
   const contours = [
-    { rx: 320, ry: 280, fill: '#eef7f1', stroke: '#c6dfd1', elev: '+18m' },
-    { rx: 245, ry: 220, fill: '#e5f2ea', stroke: '#b1d3c0', elev: '+30m' },
-    { rx: 170, ry: 155, fill: '#dbece2', stroke: '#9ac5ad', elev: '+45m' },
-    { rx: 95, ry: 88, fill: '#d0e6d9', stroke: '#82b699', elev: '+60m' },
+    { rx: 320, ry: 280, fill: '#f4fae9', stroke: '#d7ecb1', elev: '+18m' },
+    { rx: 245, ry: 220, fill: '#eef7df', stroke: '#c7e296', elev: '+30m' },
+    { rx: 170, ry: 155, fill: '#e8f5d1', stroke: '#b4d776', elev: '+45m' },
+    { rx: 95, ry: 88, fill: '#e0f1c3', stroke: '#98C44C', elev: '+60m' },
   ];
   contours.forEach((c) => {
     ctx.beginPath();
@@ -315,7 +315,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   });
 
   // Elevation labels on watershed hills
-  ctx.fillStyle = '#4e7f6a';
+  ctx.fillStyle = '#42AE85';
   ctx.font = '600 8.5px Manrope, sans-serif';
   ctx.fillText('+60m', 66, 224);
   ctx.fillText('+45m', 124, 182);
@@ -333,7 +333,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   // --- 2. THREE NATURAL CATCHMENT STREAMS FEEDING THE RESERVOIR ---
   [STREAM_NORTH, STREAM_MID, STREAM_SOUTH].forEach((poly, idx) => {
     // River channel
-    ctx.strokeStyle = '#7fc2dc';
+    ctx.strokeStyle = '#62bee0';
     ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -370,9 +370,9 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
 
   // Multi-depth bathymetry radial gradient
   const lakeGrad = ctx.createRadialGradient(344, 286, 22, 314, 286, 175);
-  lakeGrad.addColorStop(0, '#3a8fb7');
-  lakeGrad.addColorStop(0.55, '#68b9d6');
-  lakeGrad.addColorStop(1, '#a9dfec');
+  lakeGrad.addColorStop(0, '#24A4D3');
+  lakeGrad.addColorStop(0.55, '#42b2db');
+  lakeGrad.addColorStop(1, '#a5daf0');
   ctx.fillStyle = lakeGrad;
   ctx.fill();
 
@@ -428,7 +428,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   // --- 4. SCULPTED CONCRETE GRAVITY DAM, SPILLWAY & INTAKE TOWER ---
   ctx.save();
   // Dam shadow cast downstream
-  ctx.shadowColor = 'rgba(3, 24, 29, 0.18)';
+  ctx.shadowColor = 'rgba(17, 17, 17, 0.18)';
   ctx.shadowBlur = 10;
   ctx.shadowOffsetX = 4;
 
@@ -439,7 +439,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   ctx.lineTo(466, 414);
   ctx.quadraticCurveTo(486, 286, 466, 156);
   ctx.closePath();
-  ctx.fillStyle = '#dde7ea';
+  ctx.fillStyle = '#ebebea';
   ctx.fill();
   ctx.strokeStyle = BP_COLORS.ink2;
   ctx.lineWidth = 1.6;
@@ -447,7 +447,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   ctx.restore();
 
   // Structural concrete buttress ribs along downstream dam face
-  ctx.strokeStyle = 'rgba(3, 24, 29, 0.25)';
+  ctx.strokeStyle = 'rgba(17, 17, 17, 0.25)';
   ctx.lineWidth = 1.2;
   for (let by = 172; by <= 398; by += 22) {
     ctx.beginPath();
@@ -458,7 +458,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
 
   // Spillway overflow chute on north section of dam (with animated shimmer)
   drawRoundedRect(ctx, 458, 184, 46, 36, 4);
-  ctx.fillStyle = '#c8eaf2';
+  ctx.fillStyle = '#cdebf7';
   ctx.fill();
   ctx.strokeStyle = BP_COLORS.blue;
   ctx.lineWidth = 1.2;
@@ -511,9 +511,9 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
 
   // --- 5. ARCHITECTURAL WATER TREATMENT PLANT & BOOSTER STATION (~36.500 m³/ngày đêm) ---
   drawRoundedRect(ctx, 542, 138, 160, 294, 10);
-  ctx.fillStyle = '#f2f9fa';
+  ctx.fillStyle = '#f4fafd';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.34)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.34)';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
@@ -539,9 +539,9 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
   ctx.stroke();
   for (let b = 0; b < 4; b++) {
     const bx = 564 + b * 30;
-    ctx.fillStyle = '#d5eff4';
+    ctx.fillStyle = '#def3fa';
     ctx.fillRect(bx, 278, 24, 28);
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.4)';
+    ctx.strokeStyle = 'rgba(36, 164, 211, 0.4)';
     ctx.lineWidth = 0.9;
     ctx.strokeRect(bx, 278, 24, 28);
   }
@@ -650,7 +650,7 @@ function drawDuongDong2Spatial(ctx, t, { focusZone }) {
 
   // Crisp frame border
   drawRoundedRect(ctx, 28, 46, BP_W - 56, H_SPATIAL - 84, 14);
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.34)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.34)';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
@@ -710,7 +710,7 @@ function drawDuongDong2Operational(ctx, t, { focusZone }) {
   ];
 
   // Backbone flow line behind cards
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.24)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.24)';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(140, 128);
@@ -723,8 +723,8 @@ function drawDuongDong2Operational(ctx, t, { focusZone }) {
     const isAct = activeStage === i;
     drawEditorialCard(ctx, sx, 64, 206, 132, {
       accent: st.c,
-      fill: isAct ? '#fbfefe' : '#ffffff',
-      border: isAct ? st.c : 'rgba(3, 24, 29, 0.14)',
+      fill: isAct ? '#ffffff' : '#ffffff',
+      border: isAct ? st.c : 'rgba(17, 17, 17, 0.14)',
     });
     ctx.fillStyle = st.c;
     ctx.font = '700 9px "Inter Tight", sans-serif';
@@ -746,7 +746,7 @@ function drawDuongDong2Operational(ctx, t, { focusZone }) {
   });
 
   // --- BOTTOM LEFT: PHÚ QUỐC ISLAND NORTH-TO-SOUTH WATER BACKBONE SCHEMATIC ---
-  drawEditorialCard(ctx, 44, 224, 336, 282, { accent: BP_COLORS.blue, fill: '#f3fafc' });
+  drawEditorialCard(ctx, 44, 224, 336, 282, { accent: BP_COLORS.blue, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 9.5px "Inter Tight", sans-serif';
   ctx.fillText('MẠNG LƯỚI DỰ TRỮ NƯỚC KÉP TRÊN ĐẢO', 62, 248);
@@ -762,7 +762,7 @@ function drawDuongDong2Operational(ctx, t, { focusZone }) {
   ctx.closePath();
   ctx.fillStyle = '#ffffff';
   ctx.fill();
-  ctx.strokeStyle = '#7ba99a';
+  ctx.strokeStyle = '#98C44C';
   ctx.lineWidth = 1.6;
   ctx.stroke();
 
@@ -798,7 +798,7 @@ function drawDuongDong2Operational(ctx, t, { focusZone }) {
   const pulse = 11 + ((t * 14) % 9);
   ctx.beginPath();
   ctx.arc(164, 366, pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.45)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.45)';
   ctx.lineWidth = 1.6;
   ctx.stroke();
   ctx.beginPath();

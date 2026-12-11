@@ -3,7 +3,7 @@
  * for Project 01: Mở rộng Cảng Hàng không Quốc tế Phú Quốc (1.050 ha · ICAO 4E).
  *
  * Style: Clean Editorial Architectural Plan & Data Journalism Motion Graphics
- * (harmonized natively with the Phú Quốc coastal map palette: #f7fbfc, #cdeef1, #0e7c86, #03181d).
+ * (harmonized natively with the Phú Quốc coastal map palette: #ffffff, #e4f4fa, #24A4D3, #111111).
  *
  * Two strictly logical, real-physics interactive modes on Retina-DPI HTML5 <canvas>:
  *  1. SPATIAL ('spatial'): Scaled top-down architectural masterplan of the 1.050 ha ICAO 4E expansion:
@@ -28,29 +28,29 @@ const H_SPATIAL = 560;
 const H_OPERATIONAL = 540;
 
 const PALETTE = {
-  bg: '#f6fbfc',
-  sea: '#d8eff2',
-  seaLine: '#a4d5dc',
-  land: '#fcfefe',
-  turf: '#e9f4ee',
-  turfStroke: '#c3dfd1',
-  grid: 'rgba(14, 124, 134, 0.075)',
-  ink: '#03181d',
-  ink2: '#24393e',
-  muted: '#577077',
-  teal: '#0e7c86',
-  tealBright: '#2fa7b3',
-  tealSoft: 'rgba(14, 124, 134, 0.12)',
-  asphalt: '#1b3138',
-  asphaltLight: '#2c464f',
-  taxiway: '#d8e4e7',
-  taxiwayEdge: '#9cb4ba',
-  apron: '#edf4f6',
-  amber: '#d98218',
-  amberLight: '#f4b95a',
-  coral: '#c2412d',
-  coralSoft: 'rgba(194, 65, 45, 0.12)',
-  green: '#1e7a56',
+  bg: '#ffffff',
+  sea: '#e4f4fa',
+  seaLine: '#7bc9e6',
+  land: '#ffffff',
+  turf: '#f2f9e5',
+  turfStroke: '#98C44C',
+  grid: 'rgba(17, 17, 17, 0.05)',
+  ink: '#111111',
+  ink2: '#2e2e2e',
+  muted: '#666666',
+  teal: '#24A4D3',
+  tealBright: '#42AE85',
+  tealSoft: 'rgba(36, 164, 211, 0.12)',
+  asphalt: '#161616',
+  asphaltLight: '#333333',
+  taxiway: '#ecece9',
+  taxiwayEdge: '#c8c8c4',
+  apron: '#f5f5f3',
+  amber: '#E1674C',
+  amberLight: '#FFCC00',
+  coral: '#E1674C',
+  coralSoft: 'rgba(225, 103, 76, 0.12)',
+  green: '#42AE85',
   white: '#ffffff',
 };
 
@@ -105,7 +105,7 @@ function lerpAngle(a, b, t) {
 /* ============================================================================
    CRISP ARCHITECTURAL AIRCRAFT SILHOUETTE (Wide-Body B787 / A350 Plan View)
    ============================================================================ */
-function drawPlanAircraft(ctx, x, y, angle, scale = 1, { fill = '#ffffff', stroke = '#03181d', accent = '#0e7c86', altitude = 0 } = {}) {
+function drawPlanAircraft(ctx, x, y, angle, scale = 1, { fill = '#ffffff', stroke = '#111111', accent = '#24A4D3', altitude = 0 } = {}) {
   ctx.save();
   ctx.translate(x, y);
 
@@ -115,7 +115,7 @@ function drawPlanAircraft(ctx, x, y, angle, scale = 1, { fill = '#ffffff', strok
   ctx.translate(shOffset * 0.5, shOffset);
   ctx.rotate(angle);
   ctx.scale(scale * (1 - altitude * 0.08), scale * (1 - altitude * 0.08));
-  ctx.fillStyle = `rgba(3, 24, 29, ${Math.max(0.06, 0.22 - altitude * 0.12)})`;
+  ctx.fillStyle = `rgba(17, 17, 17, ${Math.max(0.06, 0.22 - altitude * 0.12)})`;
   traceAircraftHull(ctx);
   ctx.fill();
   ctx.restore();
@@ -135,7 +135,7 @@ function drawPlanAircraft(ctx, x, y, angle, scale = 1, { fill = '#ffffff', strok
   ctx.stroke();
 
   // Engine pods (4 wide-body / twin-aisle turbofan nacelles)
-  ctx.fillStyle = '#526b73';
+  ctx.fillStyle = '#555555';
   for (const [ex, ey] of [
     [1.5, -8.5],
     [-2.5, -14.5],
@@ -156,7 +156,7 @@ function drawPlanAircraft(ctx, x, y, angle, scale = 1, { fill = '#ffffff', strok
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = '#0f2f38';
+  ctx.fillStyle = '#111111';
   ctx.beginPath();
   ctx.arc(14.2, 0, 1.8, -1.1, 1.1);
   ctx.fill();
@@ -204,7 +204,7 @@ const SPATIAL_ZONES = [
     id: 'runways',
     label: '2 đường băng 3.500 m',
     badge: 'ICAO 4E',
-    color: '#0e7c86',
+    color: '#24A4D3',
     rect: [56, 62, 848, 134],
     desc: '2 đường băng song song dài 3.500 m khai thác độc lập (Đường băng 1 chuyên hạ cánh có đường lăn thoát nhanh 30°, Đường băng 2 chuyên cất cánh), đón tàu bay thân rộng B747, B787, A350.',
   },
@@ -212,7 +212,7 @@ const SPATIAL_ZONES = [
     id: 'apron',
     label: 'Sân đỗ > 120 vị trí',
     badge: 'Khu bay',
-    color: '#2fa7b3',
+    color: '#42AE85',
     rect: [86, 212, 788, 128],
     desc: 'Hệ thống sân đỗ hơn 120 vị trí gồm bãi đỗ tiếp giáp cầu ống lồng Nhà ga T2, bãi đỗ từ xa (Remote Stands) và sân đỗ chuyên cơ riêng cho đoàn nguyên thủ APEC 2027.',
   },
@@ -220,7 +220,7 @@ const SPATIAL_ZONES = [
     id: 'terminal-t2',
     label: 'Nhà ga T2 · Phượng Hoàng lửa',
     badge: 'Marco Casamonti',
-    color: '#d98218',
+    color: '#E1674C',
     rect: [194, 340, 384, 98],
     desc: 'Thiết kế biểu tượng Phượng Hoàng lửa do KTS Ý Marco Casamonti kiến tạo, tích hợp cầu ống lồng đôi phục vụ tàu bay thân rộng, công suất giai đoạn 1 đạt 20–24 triệu khách/năm.',
   },
@@ -228,7 +228,7 @@ const SPATIAL_ZONES = [
     id: 'terminal-vip',
     label: 'Nhà ga VIP · Cá đại bàng biển',
     badge: 'APEC 2027',
-    color: '#c2412d',
+    color: '#E1674C',
     rect: [626, 336, 206, 102],
     desc: 'Nhà ga VIP lấy cảm hứng từ Cá đại bàng biển nằm tách biệt phía Đông cùng sân đỗ chuyên cơ riêng, bảo đảm nghi thức ngoại giao và an ninh tuyệt đối cho các đoàn cấp cao APEC.',
   },
@@ -236,7 +236,7 @@ const SPATIAL_ZONES = [
     id: 'landside',
     label: 'Kết nối LRT & ĐT.975',
     badge: 'Đa phương thức',
-    color: '#1e7a56',
+    color: '#42AE85',
     rect: [72, 448, 816, 72],
     desc: 'Sảnh giao thông mặt đất liên thông trực tiếp với ga đầu tuyến Tàu điện đô thị LRT (~18 km) và trục đại lộ ĐT.975, rút ngắn thời gian di chuyển về Trung tâm Hội nghị APEC.',
   },
@@ -319,16 +319,16 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
 
   // Parked aircraft at contact gates & remote stands (all cleanly nose-in facing terminals!)
   const staticStands = [
-    { x: 222, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#0e7c86' },
-    { x: 332, y: 294, angle: Math.PI / 2, scale: 0.76, accent: '#d98218' },
-    { x: 382, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#0e7c86' },
-    { x: 482, y: 294, angle: Math.PI / 2, scale: 0.76, accent: '#25589c' },
-    { x: 534, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#0e7c86' },
+    { x: 222, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#24A4D3' },
+    { x: 332, y: 294, angle: Math.PI / 2, scale: 0.76, accent: '#E1674C' },
+    { x: 382, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#24A4D3' },
+    { x: 482, y: 294, angle: Math.PI / 2, scale: 0.76, accent: '#AB69CE' },
+    { x: 534, y: 294, angle: Math.PI / 2, scale: 0.72, accent: '#24A4D3' },
     // Remote stands (west apron)
-    { x: 132, y: 266, angle: Math.PI / 2, scale: 0.64, accent: '#577077' },
-    { x: 174, y: 266, angle: Math.PI / 2, scale: 0.64, accent: '#577077' },
+    { x: 132, y: 266, angle: Math.PI / 2, scale: 0.64, accent: '#666666' },
+    { x: 174, y: 266, angle: Math.PI / 2, scale: 0.64, accent: '#666666' },
     // VIP stand (east diplomatic apron)
-    { x: 786, y: 292, angle: Math.PI / 2, scale: 0.68, accent: '#c2412d' },
+    { x: 786, y: 292, angle: Math.PI / 2, scale: 0.68, accent: '#E1674C' },
   ];
 
   function setupDpi() {
@@ -448,16 +448,16 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     ctx.fillStyle = PALETTE.turf;
     ctx.fill();
     ctx.setLineDash([7, 5]);
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.36)';
+    ctx.strokeStyle = 'rgba(36, 164, 211, 0.36)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
 
     // Architectural Left Zoning Guide Rails (KHU BAY / NHÀ GA / MẶT ĐẤT)
-    drawZoneGuideLabel(ctx, 26, 185, 'KHU BAY (AIRSIDE)', '#0e7c86');
-    drawZoneGuideLabel(ctx, 26, 388, 'NHÀ GA', '#d98218');
-    drawZoneGuideLabel(ctx, 26, 488, 'MẶT ĐẤT', '#1e7a56');
+    drawZoneGuideLabel(ctx, 26, 185, 'KHU BAY (AIRSIDE)', '#24A4D3');
+    drawZoneGuideLabel(ctx, 26, 388, 'NHÀ GA', '#E1674C');
+    drawZoneGuideLabel(ctx, 26, 488, 'MẶT ĐẤT', '#42AE85');
 
     // 3. Concrete Apron & Taxiway System (Sân đỗ > 120 vị trí)
     ctx.fillStyle = PALETTE.apron;
@@ -513,7 +513,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     ctx.stroke();
 
     // Apron Stand Guide Markings (>120 stands architectural grid)
-    ctx.strokeStyle = 'rgba(217, 130, 24, 0.55)';
+    ctx.strokeStyle = 'rgba(255, 204, 0, 0.55)';
     ctx.lineWidth = 1.2;
     for (const sx of [132, 174, 222, 278, 332, 382, 428, 482, 534, 730, 786]) {
       ctx.beginPath();
@@ -559,7 +559,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
 
     // 5. ARCHITECTURAL TERMINAL ROOFS & AEROBRIDGES (Plan View — Sculpted & Recognizable!)
     // Contact Aerobridges connecting Terminal T2 pier to parked aircraft doors
-    ctx.strokeStyle = '#6c8790';
+    ctx.strokeStyle = '#666666';
     ctx.lineWidth = 4;
     for (const gx of [222, 278, 332, 382, 428, 482, 534]) {
       ctx.beginPath();
@@ -571,7 +571,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     // Terminal T2 — Phượng Hoàng lửa (Sculpted Twin-Wing Architectural Plan)
     ctx.save();
     // Soft elevation drop shadow
-    ctx.shadowColor = 'rgba(3, 24, 29, 0.14)';
+    ctx.shadowColor = 'rgba(17, 17, 17, 0.14)';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 6;
     ctx.beginPath();
@@ -582,15 +582,15 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     ctx.bezierCurveTo(306, 412, 232, 396, 202, 364);
     ctx.closePath();
     const t2Grad = ctx.createLinearGradient(202, 342, 570, 422);
-    t2Grad.addColorStop(0, '#c85a17');
-    t2Grad.addColorStop(0.5, '#e88b25');
-    t2Grad.addColorStop(1, '#c85a17');
+    t2Grad.addColorStop(0, '#E1674C');
+    t2Grad.addColorStop(0.5, '#FFCC00');
+    t2Grad.addColorStop(1, '#E1674C');
     ctx.fillStyle = t2Grad;
     ctx.fill();
     ctx.restore();
 
     // Architectural skylight ribs on Fire Phoenix roof
-    ctx.strokeStyle = 'rgba(255, 248, 225, 0.68)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
     ctx.lineWidth = 1.4;
     for (let i = -5; i <= 5; i++) {
       const rx = 386 + i * 28;
@@ -609,7 +609,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
 
     // Terminal VIP — Cá đại bàng biển (Sculpted Winged Sea Eagle Ray Roof Plan)
     ctx.save();
-    ctx.shadowColor = 'rgba(3, 24, 29, 0.14)';
+    ctx.shadowColor = 'rgba(17, 17, 17, 0.14)';
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 5;
     ctx.beginPath();
@@ -655,7 +655,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     for (const r of [16, 30]) {
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(14, 124, 134, 0.24)';
+      ctx.strokeStyle = 'rgba(36, 164, 211, 0.24)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -664,7 +664,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, 30, radarAngle, radarAngle + 0.72);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(47, 167, 179, 0.26)';
+    ctx.fillStyle = 'rgba(66, 174, 133, 0.26)';
     ctx.fill();
     // Tower core octagon
     ctx.beginPath();
@@ -682,9 +682,9 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
 
     // 7. LANDSIDE CORRIDOR: ĐT.975 + GA ĐẦU TUYẾN TÀU ĐIỆN LRT (~18 km -> Trung tâm APEC)
     // Boulevard ĐT.975
-    ctx.fillStyle = '#e5eef0';
+    ctx.fillStyle = '#f1f1ef';
     ctx.fillRect(72, 456, 836, 18);
-    ctx.strokeStyle = '#c0d2d7';
+    ctx.strokeStyle = '#d4d4d0';
     ctx.lineWidth = 1;
     ctx.strokeRect(72, 456, 836, 18);
     ctx.fillStyle = PALETTE.muted;
@@ -700,7 +700,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     ctx.stroke();
 
     // Pedestrian skybridge from Terminal T2 -> LRT Station
-    ctx.fillStyle = 'rgba(14, 124, 134, 0.16)';
+    ctx.fillStyle = 'rgba(36, 164, 211, 0.16)';
     ctx.fillRect(366, 422, 40, 56);
     drawRoundedRect(ctx, 326, 476, 122, 22, 6);
     ctx.fillStyle = '#ffffff';
@@ -722,7 +722,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     drawRoundedRect(ctx, -20, -5, 40, 10, 4);
     ctx.fillStyle = PALETTE.ink;
     ctx.fill();
-    ctx.fillStyle = '#8fd6dd';
+    ctx.fillStyle = '#59bce0';
     ctx.fillRect(-14, -2.5, 7, 5);
     ctx.fillRect(-3.5, -2.5, 7, 5);
     ctx.fillRect(7, -2.5, 7, 5);
@@ -798,7 +798,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
     }
     const toPose = takeoffPath.sample(toDist);
     drawPlanAircraft(ctx, toPose.x, toPose.y, toPose.angle, 0.88, {
-      fill: '#fffaf0',
+      fill: '#fffdf2',
       accent: PALETTE.amber,
       altitude: toAlt,
     });
@@ -827,7 +827,7 @@ function mountSpatialMasterplan(hostEl, initialPaused) {
         const [rx, ry, rw, rh] = z.rect;
         ctx.save();
         drawRoundedRect(ctx, rx, ry, rw, rh, 12);
-        ctx.fillStyle = 'rgba(14, 124, 134, 0.07)';
+        ctx.fillStyle = 'rgba(36, 164, 211, 0.07)';
         ctx.fill();
         ctx.strokeStyle = z.color;
         ctx.lineWidth = 2.2;
@@ -1014,7 +1014,7 @@ const OP_STAGES = [
     step: '01 · TIẾP CẬN',
     title: 'Ga LRT & Sảnh T2',
     sub: 'Làm thủ tục tự động · Ký gửi hành lý thông minh',
-    accent: '#0e7c86',
+    accent: '#24A4D3',
   },
   {
     id: 'biometric',
@@ -1025,7 +1025,7 @@ const OP_STAGES = [
     step: '02 · ĐỊNH DANH',
     title: 'Sinh trắc học',
     sub: 'Cổng e-Gate nhận diện khuôn mặt không chạm',
-    accent: '#0e7c86',
+    accent: '#24A4D3',
   },
   {
     id: 'smiths',
@@ -1036,7 +1036,7 @@ const OP_STAGES = [
     step: '03 · AN NINH',
     title: 'Smiths Detection',
     sub: 'Hệ thống soi chiếu công nghệ Đức tốc độ cao',
-    accent: '#25589c',
+    accent: '#AB69CE',
   },
   {
     id: 'lounge',
@@ -1047,7 +1047,7 @@ const OP_STAGES = [
     step: '04 · PHÒNG CHỜ',
     title: 'Nhà ga T2',
     sub: 'Cổng ra tàu bay · Cầu ống lồng tiếp cận trực tiếp',
-    accent: '#d98218',
+    accent: '#E1674C',
   },
   {
     id: 'boarding',
@@ -1058,7 +1058,7 @@ const OP_STAGES = [
     step: '05 · LÊN TÀU BAY',
     title: 'Khu bay chuẩn 4E',
     sub: 'Boeing 747 / 787 / A350 · 2 đường băng 3.500 m',
-    accent: '#0e7c86',
+    accent: '#24A4D3',
   },
 ];
 
@@ -1072,15 +1072,15 @@ function mountOperationalSimulator(hostEl, initialPaused) {
         <div class="pq-bp-zones" role="group" aria-label="Chọn luồng vận hành để quan sát">
           <button type="button" class="pq-bp-zone-btn is-active" data-flow="all">Cả hai luồng vận hành</button>
           <button type="button" class="pq-bp-zone-btn" data-flow="t2">
-            <span class="pq-bp-dot" style="background:#0e7c86"></span>
+            <span class="pq-bp-dot" style="background:#24A4D3"></span>
             <span>Luồng hành khách T2 (5 bước)</span>
           </button>
           <button type="button" class="pq-bp-zone-btn" data-flow="vip">
-            <span class="pq-bp-dot" style="background:#c2412d"></span>
+            <span class="pq-bp-dot" style="background:#E1674C"></span>
             <span>Luồng nguyên thủ APEC (Nhà ga VIP)</span>
           </button>
           <button type="button" class="pq-bp-zone-btn" data-flow="tam">
-            <span class="pq-bp-dot" style="background:#25589c"></span>
+            <span class="pq-bp-dot" style="background:#AB69CE"></span>
             <span>Điều phối trung tâm TAM (Changi)</span>
           </button>
         </div>
@@ -1160,7 +1160,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     for (let i = 0; i < OP_STAGES.length; i++) {
       const st = OP_STAGES[i];
       const sx = st.x + st.w / 2;
-      ctx.strokeStyle = 'rgba(14, 124, 134, 0.28)';
+      ctx.strokeStyle = 'rgba(36, 164, 211, 0.28)';
       ctx.lineWidth = 1.4;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -1184,7 +1184,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     drawRoundedRect(ctx, 214, 24, 532, 68, 12);
     ctx.fillStyle = PALETTE.ink;
     ctx.fill();
-    ctx.fillStyle = '#7ad4de';
+    ctx.fillStyle = '#24A4D3';
     ctx.font = '700 11px "Inter Tight", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('LỚP ĐIỀU PHỐI TRUNG TÂM · CHANGI AIRPORT GROUP (SINGAPORE)', 480, 46);
@@ -1209,7 +1209,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
 
     // Continuous horizontal guide rail connecting Stage 1 -> Stage 5
     const railY = 198;
-    ctx.strokeStyle = '#cde4e8';
+    ctx.strokeStyle = '#cfeaf6';
     ctx.lineWidth = 8;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -1235,7 +1235,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
       drawRoundedRect(ctx, st.x, st.y, st.w, st.h, 10);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(3, 24, 29, 0.13)';
+      ctx.strokeStyle = 'rgba(17, 17, 17, 0.13)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -1261,7 +1261,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
       if (st.id === 'biometric' || st.id === 'smiths') {
         const scanK = (Math.sin(t * 3.4 + i) + 1) * 0.5;
         const barX = st.x + 12 + scanK * (st.w - 36);
-        ctx.fillStyle = st.id === 'biometric' ? 'rgba(14, 124, 134, 0.25)' : 'rgba(37, 88, 156, 0.25)';
+        ctx.fillStyle = st.id === 'biometric' ? 'rgba(36, 164, 211, 0.25)' : 'rgba(171, 105, 206, 0.25)';
         ctx.fillRect(barX, st.y + 84, 16, 4);
       }
 
@@ -1290,15 +1290,15 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     ctx.fillText('LUỒNG 2 · ĐOÀN NGUYÊN THỦ & ĐẠI BIỂU CẤP CAO APEC 2027 (TÁCH BIỆT TUYỆT ĐỐI)', 44, 286);
 
     drawRoundedRect(ctx, 44, 298, 872, 74, 11);
-    ctx.fillStyle = '#fff9f8';
+    ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(194, 65, 45, 0.34)';
+    ctx.strokeStyle = 'rgba(225, 103, 76, 0.34)';
     ctx.lineWidth = 1.3;
     ctx.stroke();
 
     // VIP corridor animated flow line
     const vipY = 335;
-    ctx.strokeStyle = 'rgba(194, 65, 45, 0.28)';
+    ctx.strokeStyle = 'rgba(225, 103, 76, 0.28)';
     ctx.lineWidth = 3;
     ctx.setLineDash([7, 5]);
     ctx.beginPath();
@@ -1329,7 +1329,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     drawRoundedRect(ctx, 44, 398, 872, 118, 12);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(3, 24, 29, 0.12)';
+    ctx.strokeStyle = 'rgba(17, 17, 17, 0.12)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
@@ -1353,7 +1353,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     ctx.font = '600 12px Manrope, sans-serif';
     ctx.fillText('Giai đoạn 1 (đến 2030)', 66, 458);
     drawRoundedRect(ctx, barTrackX, 444, barTrackW, 20, 5);
-    ctx.fillStyle = '#eaf3f5';
+    ctx.fillStyle = '#f4f4f2';
     ctx.fill();
     drawRoundedRect(ctx, barTrackX, 444, barTrackW * 0.48 * pulseEase, 20, 5);
     ctx.fillStyle = PALETTE.tealBright;
@@ -1367,7 +1367,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     ctx.font = '600 12px Manrope, sans-serif';
     ctx.fillText('Tầm nhìn dài hạn (2050)', 66, 494);
     drawRoundedRect(ctx, barTrackX, 480, barTrackW, 20, 5);
-    ctx.fillStyle = '#eaf3f5';
+    ctx.fillStyle = '#f4f4f2';
     ctx.fill();
     drawRoundedRect(ctx, barTrackX, 480, barTrackW * (0.96 + 0.04 * Math.sin(t * 1.8 + 0.7)), 20, 5);
     ctx.fillStyle = PALETTE.teal;
@@ -1383,7 +1383,7 @@ function mountOperationalSimulator(hostEl, initialPaused) {
     drawRoundedRect(c, x, y, w, h, 8);
     c.fillStyle = '#ffffff';
     c.fill();
-    c.strokeStyle = 'rgba(194, 65, 45, 0.42)';
+    c.strokeStyle = 'rgba(225, 103, 76, 0.42)';
     c.lineWidth = 1.2;
     c.stroke();
     c.fillStyle = PALETTE.coral;

@@ -27,12 +27,12 @@ export function createLeftFilterRail({
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'pq-sidebar-open-btn';
-  openBtn.setAttribute('aria-label', 'Mở danh sách 11 công trình');
+  openBtn.setAttribute('aria-label', 'Mở danh sách Các công trình trọng điểm phục vụ APEC');
   openBtn.innerHTML = `
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
-    <span>11 công trình APEC 2027</span>
+    <span>Các công trình trọng điểm phục vụ APEC</span>
   `;
   container.appendChild(openBtn);
 
@@ -40,7 +40,7 @@ export function createLeftFilterRail({
   const mobileBar = document.createElement('div');
   mobileBar.className = 'pq-mobile-bar';
   mobileBar.innerHTML = `
-    <div class="pq-mobile-bar-title">APEC 2027 · Phú Quốc (11 công trình)</div>
+    <div class="pq-mobile-bar-title">Các công trình trọng điểm phục vụ APEC</div>
     <button type="button" class="pq-mobile-bar-btn" data-action="toggle-mobile-list">Danh sách</button>
   `;
   container.appendChild(mobileBar);
@@ -48,12 +48,12 @@ export function createLeftFilterRail({
   // Main floating sidebar
   const sidebar = document.createElement('aside');
   sidebar.className = 'pq-sidebar';
-  sidebar.setAttribute('aria-label', 'Danh mục 11 công trình trọng điểm APEC 2027');
+  sidebar.setAttribute('aria-label', 'Các công trình trọng điểm phục vụ APEC');
   sidebar.innerHTML = `
     <div class="pq-sb-head">
       <div>
         <div class="pq-sb-kicker">Bản đồ tương tác · Phú Quốc</div>
-        <h1 class="pq-sb-title">11 công trình APEC 2027</h1>
+        <h1 class="pq-sb-title">Các công trình trọng điểm phục vụ APEC</h1>
         <p class="pq-sb-sub" data-role="count-sub">Hiển thị ${projects.length}/${projects.length} công trình · Chọn ghim để xem chi tiết</p>
       </div>
       <button type="button" class="pq-icon-btn" data-action="collapse" title="Thu gọn danh sách" aria-label="Thu gọn danh sách">
@@ -160,7 +160,8 @@ export function createLeftFilterRail({
     listEl.innerHTML = filtered
       .map((p) => {
         const isSel = p.id === selectedId;
-        const color = p.categoryInfo?.color || '#127985';
+        const color = p.categoryInfo?.color || '#E1674C';
+        const inkColor = p.categoryInfo?.inkColor || '#ffffff';
         const subText = p.keyMetric
           ? `${p.keyMetric.value} · ${p.keyMetric.label}`
           : p.categoryInfo?.name || '';
@@ -172,7 +173,7 @@ export function createLeftFilterRail({
             role="listitem"
             aria-current="${isSel ? 'true' : 'false'}"
           >
-            <span class="pq-proj-badge" style="background:${escapeHtml(color)}">${p.number}</span>
+            <span class="pq-proj-badge" style="background:${escapeHtml(color)};color:${escapeHtml(inkColor)}">${p.number}</span>
             <span class="pq-proj-info">
               <span class="pq-proj-name">${escapeHtml(p.shortName || p.name)}</span>
               <span class="pq-proj-sub">${escapeHtml(subText)}</span>

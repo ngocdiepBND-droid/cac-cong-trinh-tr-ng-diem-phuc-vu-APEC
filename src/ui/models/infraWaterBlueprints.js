@@ -92,7 +92,7 @@ function drawParkedWidebody(ctx, cx, cy) {
   ctx.lineTo(-86, 34);
   ctx.lineTo(-14, 14);
   ctx.closePath();
-  ctx.fillStyle = '#e7f2f8';
+  ctx.fillStyle = '#e6f5fb';
   ctx.fill();
   ctx.stroke();
 
@@ -141,7 +141,7 @@ function drawScaSpatial(ctx, t, { focusZone }) {
   );
 
   // --- LEFT: SCA INDUSTRIAL FACILITY ---
-  drawEditorialCard(ctx, 48, 84, 324, 330, { accent: BP_COLORS.teal, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 48, 84, 324, 330, { accent: BP_COLORS.teal, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.teal;
   ctx.font = '700 10px "Inter Tight", sans-serif';
   ctx.fillText('NHÀ MÁY SUẤT ĂN HÀNG KHÔNG SCA', 64, 108);
@@ -241,7 +241,7 @@ function drawScaSpatial(ctx, t, { focusZone }) {
   drawEntityTag(ctx, 505, 314, 'Tuyến đường chuyên dụng khép kín', BP_COLORS.amber);
 
   // --- RIGHT: AIRPORT APRON & WIDEBODY AIRCRAFT ---
-  drawEditorialCard(ctx, 638, 84, 274, 330, { accent: BP_COLORS.blue, fill: '#f3f8fb' });
+  drawEditorialCard(ctx, 638, 84, 274, 330, { accent: BP_COLORS.blue, fill: '#fafaf8' });
   ctx.fillStyle = BP_COLORS.blue;
   ctx.font = '700 10px "Inter Tight", sans-serif';
   ctx.fillText('SÂN ĐỖ CẢNG HKQT PHÚ QUỐC', 654, 108);
@@ -250,7 +250,7 @@ function drawScaSpatial(ctx, t, { focusZone }) {
   ctx.fillText('Bàn giao trực tiếp tại cửa khoang tàu bay', 654, 124);
 
   // Apron stand markings
-  ctx.strokeStyle = 'rgba(217, 130, 24, 0.5)';
+  ctx.strokeStyle = 'rgba(255, 204, 0, 0.5)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(786, 144);
@@ -263,7 +263,7 @@ function drawScaSpatial(ctx, t, { focusZone }) {
   const pulse = 5 + ((t * 14) % 9);
   ctx.beginPath();
   ctx.arc(766, 236, pulse, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(217, 130, 24, 0.55)';
+  ctx.strokeStyle = 'rgba(255, 204, 0, 0.55)';
   ctx.lineWidth = 1.6;
   ctx.stroke();
 
@@ -302,7 +302,7 @@ function drawScaOperational(ctx, t, { focusZone }) {
   ];
 
   // Horizontal conveyor backbone behind stage cards
-  ctx.strokeStyle = 'rgba(14, 124, 134, 0.25)';
+  ctx.strokeStyle = 'rgba(36, 164, 211, 0.25)';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.moveTo(120, 186);
@@ -323,7 +323,7 @@ function drawScaOperational(ctx, t, { focusZone }) {
     const activeIdx = Math.floor(t * 0.85) % stages.length;
     const isActive = activeIdx === idx;
     drawRoundedRect(ctx, st.x + 14, 244, st.w - 28, 20, 4);
-    ctx.fillStyle = isActive ? st.c : '#eef5f7';
+    ctx.fillStyle = isActive ? st.c : '#f5f5f3';
     ctx.fill();
     ctx.fillStyle = isActive ? '#ffffff' : BP_COLORS.muted;
     ctx.font = '700 9px "Inter Tight", sans-serif';
@@ -333,7 +333,7 @@ function drawScaOperational(ctx, t, { focusZone }) {
   });
 
   // Bottom Dual Market Distribution Block
-  drawEditorialCard(ctx, 48, 316, 420, 164, { accent: BP_COLORS.teal, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 48, 316, 420, 164, { accent: BP_COLORS.teal, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.teal;
   ctx.font = '700 10px "Inter Tight", sans-serif';
   ctx.fillText('NHÁNH ĐẦU RA 01 · HÀNG KHÔNG (AIRSIDE)', 66, 342);
@@ -350,7 +350,7 @@ function drawScaOperational(ctx, t, { focusZone }) {
     { font: '500 11px Manrope, sans-serif' }
   );
 
-  drawEditorialCard(ctx, 492, 316, 420, 164, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 492, 316, 420, 164, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 10px "Inter Tight", sans-serif';
   ctx.fillText('NHÁNH ĐẦU RA 02 · PHI HÀNG KHÔNG', 510, 342);
@@ -464,7 +464,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
   );
 
   // --- TIER 1: FIELD SENSOR & CAMERA GRID ---
-  drawEditorialCard(ctx, 48, 88, 236, 384, { accent: BP_COLORS.teal, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 48, 88, 236, 384, { accent: BP_COLORS.teal, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.teal;
   ctx.font = '700 9.5px "Inter Tight", sans-serif';
   ctx.fillText('LỚP 01 · THU THẬP HIỆN TRƯỜNG', 64, 112);
@@ -498,7 +498,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
 
     // Animated telemetry stream from sensor box to Data Center
     const lineY = sy + 29;
-    ctx.strokeStyle = 'rgba(14, 124, 134, 0.3)';
+    ctx.strokeStyle = 'rgba(36, 164, 211, 0.3)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(284, lineY);
@@ -528,9 +528,9 @@ function drawSocSpatial(ctx, t, { focusZone }) {
   for (let rack = 0; rack < 4; rack++) {
     const ry = 174 + rack * 66;
     drawRoundedRect(ctx, 336, ry, 198, 52, 6);
-    ctx.fillStyle = '#f3f8fb';
+    ctx.fillStyle = '#fafaf8';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(37, 88, 156, 0.25)';
+    ctx.strokeStyle = 'rgba(171, 105, 206, 0.25)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
@@ -538,7 +538,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
     const load = 0.42 + 0.35 * Math.sin(t * 2.1 + rack * 1.3);
     ctx.fillStyle = BP_COLORS.blue;
     ctx.fillRect(348, ry + 14, 174 * load, 8);
-    ctx.fillStyle = '#dce8f2';
+    ctx.fillStyle = '#d8eff8';
     ctx.fillRect(348 + 174 * load, ry + 14, 174 * (1 - load), 8);
 
     ctx.fillStyle = BP_COLORS.ink2;
@@ -553,7 +553,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
 
     // Connector from Data Center to SOC
     const cy = ry + 26;
-    ctx.strokeStyle = 'rgba(217, 130, 24, 0.38)';
+    ctx.strokeStyle = 'rgba(255, 204, 0, 0.38)';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(550, cy);
@@ -568,7 +568,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
   }
 
   // --- TIER 3: SOC / IOC COMMAND ROOM ---
-  drawEditorialCard(ctx, 586, 88, 326, 384, { accent: BP_COLORS.amber, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 586, 88, 326, 384, { accent: BP_COLORS.amber, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.amber;
   ctx.font = '700 9.5px "Inter Tight", sans-serif';
   ctx.fillText('LỚP 03 · CHỈ HUY & PHẢN ỨNG NHANH', 602, 112);
@@ -588,7 +588,7 @@ function drawSocSpatial(ctx, t, { focusZone }) {
   const quads = [
     { x: 612, y: 162, label: 'AN NINH · ĐÔ THỊ', col: BP_COLORS.coral },
     { x: 754, y: 162, label: 'GIAO THÔNG · TÀU THUYỀN', col: BP_COLORS.tealBright },
-    { x: 612, y: 246, label: 'MÔI TRƯỜNG · RỪNG', col: '#47b881' },
+    { x: 612, y: 246, label: 'MÔI TRƯỜNG · RỪNG', col: '#42AE85' },
     { x: 754, y: 246, label: 'KINH TẾ – XÃ HỘI', col: BP_COLORS.amberLight },
   ];
   quads.forEach((q, idx) => {
@@ -665,8 +665,8 @@ function drawSocOperational(ctx, t, { focusZone }) {
   pillars.forEach((p, idx) => {
     drawEditorialCard(ctx, p.x, 90, 204, 196, {
       accent: p.c,
-      fill: activePillar === idx ? '#fbfefe' : '#ffffff',
-      border: activePillar === idx ? p.c : 'rgba(3,24,29,0.14)',
+      fill: activePillar === idx ? '#ffffff' : '#ffffff',
+      border: activePillar === idx ? p.c : 'rgba(17,17,17,0.14)',
     });
     ctx.fillStyle = p.c;
     ctx.font = '700 9.5px "Inter Tight", sans-serif';
@@ -678,14 +678,14 @@ function drawSocOperational(ctx, t, { focusZone }) {
 
     // Live pulsing heartbeat bar
     const pulseW = 52 + 44 * (0.5 + 0.5 * Math.sin(t * 2.5 + idx));
-    ctx.fillStyle = 'rgba(3,24,29,0.06)';
+    ctx.fillStyle = 'rgba(17,17,17,0.06)';
     ctx.fillRect(p.x + 14, 258, 176, 8);
     ctx.fillStyle = p.c;
     ctx.fillRect(p.x + 14, 258, pulseW, 8);
   });
 
   // Bottom Verified Progress Bar (86% on 05/12/2026 -> 31/12/2026)
-  drawEditorialCard(ctx, 46, 320, 870, 162, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 46, 320, 870, 162, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('TIẾN ĐỘ TRIỂN KHAI XÁC MINH · TỔNG MỨC ĐẦU TƯ ~500 TỶ ĐỒNG', 66, 346);
@@ -697,7 +697,7 @@ function drawSocOperational(ctx, t, { focusZone }) {
   const pct = 0.86;
 
   drawRoundedRect(ctx, bx, by, bw, bh, 6);
-  ctx.fillStyle = '#e3eef0';
+  ctx.fillStyle = '#f2f2f0';
   ctx.fill();
 
   const fw = bw * pct;
@@ -873,7 +873,7 @@ function drawCuaCanSpatial(ctx, t, { focusZone }) {
   ctx.stroke();
 
   // Sub-surface horizontal hydrostatic contour ripples
-  ctx.strokeStyle = 'rgba(37, 88, 156, 0.22)';
+  ctx.strokeStyle = 'rgba(171, 105, 206, 0.22)';
   ctx.lineWidth = 1;
   [218, 260, 304].forEach((ly, i) => {
     ctx.beginPath();
@@ -910,7 +910,7 @@ function drawCuaCanSpatial(ctx, t, { focusZone }) {
   ctx.lineTo(432, 148);
   ctx.lineTo(476, groundY);
   ctx.closePath();
-  ctx.fillStyle = '#dce6e9';
+  ctx.fillStyle = '#ecece9';
   ctx.fill();
   ctx.strokeStyle = BP_COLORS.ink2;
   ctx.lineWidth = 1.6;
@@ -958,13 +958,13 @@ function drawCuaCanSpatial(ctx, t, { focusZone }) {
 
   // 3 hydraulic treatment basins
   const basins = [
-    { x: 530, label: 'Lắng', col: '#69b3d6' },
-    { x: 604, label: 'Lọc', col: '#3ea4b4' },
+    { x: 530, label: 'Lắng', col: '#24A4D3' },
+    { x: 604, label: 'Lọc', col: '#24A4D3' },
     { x: 678, label: 'Khử trùng', col: BP_COLORS.teal },
   ];
   basins.forEach((bs, idx) => {
     drawRoundedRect(ctx, bs.x, 206, 64, 108, 5);
-    ctx.fillStyle = '#edf7f9';
+    ctx.fillStyle = '#e9f6fb';
     ctx.fill();
     ctx.strokeStyle = bs.col;
     ctx.lineWidth = 1.4;
@@ -985,7 +985,7 @@ function drawCuaCanSpatial(ctx, t, { focusZone }) {
   });
 
   // --- RIGHT: CLEAN WATER TRANSMISSION MAINS ---
-  drawEditorialCard(ctx, 782, 132, 130, 236, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 782, 132, 130, 236, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 9.5px "Inter Tight", sans-serif';
   ctx.fillText('TUYẾN ỐNG', 796, 156);
@@ -1012,9 +1012,9 @@ function drawCuaCanSpatial(ctx, t, { focusZone }) {
   ctx.stroke();
 
   // Continuous geological datum floor
-  ctx.fillStyle = '#dce8ea';
+  ctx.fillStyle = '#ecece9';
   ctx.fillRect(48, groundY, 864, 18);
-  ctx.strokeStyle = '#7e9fa6';
+  ctx.strokeStyle = '#666666';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(48, groundY);
@@ -1077,7 +1077,7 @@ function drawCuaCanOperational(ctx, t, { focusZone }) {
   // Live animated storage gauge bar
   const fillRatio = 0.72 + 0.14 * Math.sin(t * 1.1);
   drawRoundedRect(ctx, 66, 236, 372, 18, 4);
-  ctx.fillStyle = '#e5f0f6';
+  ctx.fillStyle = '#e4f4fa';
   ctx.fill();
   drawRoundedRect(ctx, 66, 236, 372 * fillRatio, 18, 4);
   ctx.fillStyle = BP_COLORS.blue;
@@ -1115,7 +1115,7 @@ function drawCuaCanOperational(ctx, t, { focusZone }) {
 
   // Animated flow pulses inside right gauge
   drawRoundedRect(ctx, 510, 236, 384, 18, 4);
-  ctx.fillStyle = '#e4f3f4';
+  ctx.fillStyle = '#e4f4fa';
   ctx.fill();
   for (let i = 0; i < 6; i++) {
     const ux = 518 + ((t * 72 + i * 64) % 368);
@@ -1125,7 +1125,7 @@ function drawCuaCanOperational(ctx, t, { focusZone }) {
   }
 
   // Bottom 4 Demand Sectors Served
-  drawEditorialCard(ctx, 48, 308, 864, 170, { accent: BP_COLORS.green, fill: '#fbfefe' });
+  drawEditorialCard(ctx, 48, 308, 864, 170, { accent: BP_COLORS.green, fill: '#ffffff' });
   ctx.fillStyle = BP_COLORS.green;
   ctx.font = '700 10.5px "Inter Tight", sans-serif';
   ctx.fillText('GIAI ĐOẠN 03 · BẢO ĐẢM AN NINH NƯỚC NGỌT CHO 4 NHÓM NHU CẦU TRỌNG YẾU', 66, 336);
@@ -1141,7 +1141,7 @@ function drawCuaCanOperational(ctx, t, { focusZone }) {
     drawRoundedRect(ctx, dx, 356, 196, 102, 7);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(30, 122, 86, 0.25)';
+    ctx.strokeStyle = 'rgba(66, 174, 133, 0.25)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
